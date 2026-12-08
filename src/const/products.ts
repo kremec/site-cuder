@@ -22,11 +22,11 @@ export const products = [
     slug: "komarniki",
     name: "Komarniki",
     title: "Servis komarnikov",
-    copy: "Popravimo obstoječe komarnike in vgradimo nove: fiksne, rolo, plise ali drsne.",
+    copy: "Popravimo obstoječe komarnike ter po meri izdelamo in vgradimo nove: fiksne, rolo, plise ali drsne.",
     image: mosquitoScreens,
     alt: "Nočni metulj na mreži komarnika",
     description:
-      "Servis komarnikov po vsej Sloveniji. Strgana mreža ali zatikanje pri odpiranju? Komarnik pregledamo, popravimo ali po potrebi zamenjamo.",
+      "Servis, izdelava in montaža komarnikov po vsej Sloveniji. Popravimo obstoječe komarnike ter izdelamo nove po meri za okna in vrata.",
     variantsTitle: "KOMARNIKI ZA OKNA IN VRATA.",
     variantsIntro:
       "Pomagamo izbrati komarnik za vaša okna ali vrata. Preverimo mere, prostor za montažo in način odpiranja.",
@@ -126,11 +126,11 @@ export const products = [
     slug: "zaluzije",
     name: "Zunanje in notranje žaluzije",
     title: "Servis žaluzij",
-    copy: "Popravimo zunanje in notranje žaluzije, zamenjamo dotrajane dele ali vgradimo nove žaluzije.",
+    copy: "Popravimo zunanje in notranje žaluzije ter po meri izdelamo in vgradimo nove.",
     image: venetianBlinds,
     alt: "Zunanje žaluzije na stekleni fasadi sodobne hiše",
     description:
-      "Servis zunanjih in notranjih žaluzij po vsej Sloveniji. Žaluzija se zatika ali se lamele ne obračajo? Preverimo vzrok in popravimo poškodovane dele.",
+      "Servis, izdelava in montaža zunanjih in notranjih žaluzij po vsej Sloveniji. Popravimo obstoječe žaluzije in izdelamo nove po meri.",
     variantsTitle: "ZUNANJE ALI NOTRANJE ŽALUZIJE.",
     variantsIntro:
       "Z nagibom lamel prilagajate svetlobo v prostoru in zastrete pogled od zunaj. Svetujemo vam pri izbiri žaluzij za vaša okna.",
@@ -181,11 +181,11 @@ export const products = [
     slug: "roloji",
     name: "Roloji",
     title: "Servis rolojev",
-    copy: "Popravimo notranje roloje in vgradimo nove. Izbirate lahko med prosojnimi in zatemnitvenimi roloji.",
+    copy: "Popravimo notranje roloje ter po meri izdelamo in vgradimo nove, prosojne ali zatemnitvene.",
     image: rollerBlinds,
     alt: "Rolo dan-noč na kuhinjskem oknu",
     description:
-      "Servis rolojev in rolo zaves po vsej Sloveniji. Se platno navija postrani ali se verižica zatika? Rolo pregledamo in predlagamo popravilo.",
+      "Servis, izdelava in montaža rolojev po vsej Sloveniji. Popravimo obstoječe roloje ter izdelamo nove iz prosojnih ali zatemnitvenih tkanin.",
     variantsTitle: "SVETLOBA PO VAŠI MERI.",
     variantsIntro:
       "Želite ublažiti sonce ali prostor zatemniti? Pomagamo izbrati tkanino, pred montažo pa izmerimo okna in preverimo, kam lahko rolo pritrdimo.",
@@ -241,11 +241,11 @@ export const products = [
     slug: "rolete",
     name: "Rolete",
     title: "Servis rolet",
-    copy: "Popravimo rolete, zamenjamo obrabljene dele ali vgradimo nove predokenske in podometne rolete.",
+    copy: "Popravimo rolete ter po meri izdelamo in vgradimo nove predokenske ali podometne rolete.",
     image: rollerShutters,
     alt: "Spuščene zunanje rolete na oknih sodobne hiše",
     description:
-      "Servis rolet po vsej Sloveniji. Roleta se zatika, trak je obrabljen ali so lamele poškodovane? Preverimo vzrok in predlagamo popravilo ali zamenjavo.",
+      "Servis, izdelava in montaža rolet po vsej Sloveniji. Popravimo obstoječe rolete ter po meri izdelamo predokenske ali podometne rolete.",
     variantsTitle: "ROLETE ZA NOVOGRADNJO ALI OBNOVO.",
     variantsIntro:
       "Pri izbiri rolet je pomembno, ali je fasada že izdelana ali jo šele načrtujete. Preverimo prostor nad okni in vam svetujemo pri vgradnji.",
