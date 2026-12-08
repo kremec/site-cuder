@@ -25,7 +25,8 @@ import { products } from "@/const/products";
           <a
             href={`/${slug}/`}
             aria-labelledby={`service-${slug}`}
-            class="group relative flex min-h-64 min-w-0 flex-col justify-end overflow-hidden bg-charcoal p-5 focus-visible:outline-charcoal sm:min-h-72 sm:p-6 sm:max-lg:last:col-span-2 lg:max-xl:col-span-2 lg:max-xl:nth-last-[-n+2]:col-span-3 xl:min-h-96 xl:p-5 2xl:p-6"
+            aria-describedby={`service-${slug}-copy`}
+            class="group relative flex min-h-64 min-w-0 flex-col justify-end overflow-hidden bg-charcoal pt-12 focus-visible:outline-charcoal sm:min-h-72 sm:max-lg:last:col-span-2 lg:max-xl:col-span-2 lg:max-xl:nth-last-[-n+2]:col-span-3 xl:min-h-96"
           >
             <Picture
               class="absolute inset-0 size-full object-cover saturate-90 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
@@ -38,16 +39,15 @@ import { products } from "@/const/products";
               fallbackFormat="webp"
               quality={45}
             />
-            <div class="absolute inset-0 bg-linear-to-t from-black via-black/80 via-55% to-black/5" />
             <ArrowUpRight
               aria-hidden="true"
               class="absolute top-3 right-3 size-9 bg-black/65 p-2 text-white group-hover:bg-white group-hover:text-charcoal group-focus-visible:bg-white group-focus-visible:text-charcoal"
             />
-            <div class="relative max-w-[34ch] text-white">
+            <div class="relative bg-linear-to-b from-transparent via-black/75 via-[3rem] to-black px-5 pt-12 pb-5 text-white wrap-break-word sm:px-6 sm:pb-6 xl:px-5 xl:pb-5 2xl:px-6 2xl:pb-6">
               <h3 id={`service-${slug}`} class="mb-2 text-xl font-black leading-none uppercase sm:text-2xl xl:text-xl 2xl:text-2xl">
                 {name}
               </h3>
-              <p class="leading-snug">{copy}</p>
+              <p id={`service-${slug}-copy`} class="max-w-[34ch] leading-snug">{copy}</p>
             </div>
           </a>
         ))

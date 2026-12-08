@@ -2,6 +2,7 @@ import mosquitoScreens from "@/assets/images/mosquito-screens.webp";
 import rollerBlinds from "@/assets/images/roller-blinds.webp";
 import rollerShutters from "@/assets/images/roller-shutters.webp";
 import venetianBlinds from "@/assets/images/venetian-blinds.webp";
+// Product illustration generated with OpenAI ImageGen.
 import verticalBlinds from "@/assets/images/vertical-blinds.webp";
 // Alec Adriano, Pexels License: https://www.pexels.com/photo/36197104/
 import internalBlinds from "@/assets/images/variants/blinds-internal.webp";
@@ -314,7 +315,7 @@ export const products = [
           "Zavese ne premikajte na silo. Pregledamo vodilo in mehanizem ter preverimo, ali je mogoče zamenjati poškodovani del.",
       },
       {
-        id: "kam-se-lamelne-zavese-dobro-podajo",
+        id: "za-katera-okna-so-primerne-lamelne-zavese",
         question: "Za katera okna so primerne lamelne zavese?",
         answer:
           "Primerne so za široka okna in steklene površine. Lamele lahko obračate ali odmaknete vstran. Pri izmeri preverimo, koliko prostora potrebujejo ob oknu.",
