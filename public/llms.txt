@@ -1,14 +1,16 @@
 # Senčila Cuder
 
-> Senčila Cuder iz Škofljice servisira, popravlja in montira komarnike, žaluzije, roloje in rolete po vsej Sloveniji.
+> Senčila Cuder s Škofljice servisira, popravlja in montira komarnike, žaluzije, roloje in rolete po vsej Sloveniji, po dogovoru pa tudi v tujini.
 
 ## Storitve
 
+Strani storitev opisujejo izvedbe senčil in odgovarjajo na pogosta vprašanja o popravilih in izbiri.
+
 - [Servis komarnikov](https://sencila-cuder.com/komarniki/): Popravilo in montaža fiksnih, rolo, plise in drsnih komarnikov.
 - [Servis žaluzij](https://sencila-cuder.com/zaluzije/): Popravilo in montaža zunanjih in notranjih žaluzij.
-- [Servis rolojev](https://sencila-cuder.com/roloji/): Popravilo in montaža prosojnih in zatemnitvenih rolojev.
+- [Servis rolojev](https://sencila-cuder.com/roloji/): Popravilo notranjih rolojev in montaža novih prosojnih ali zatemnitvenih rolojev.
 - [Servis rolet](https://sencila-cuder.com/rolete/): Popravilo rolet in montaža predokenskih in podometnih rolet.
 
 ## Kontakt
 
-- [Senčila Cuder](https://sencila-cuder.com/): Pregled storitev, kontaktni podatki in obrazec za povpraševanje.
+- [Kontakt in povpraševanje](https://sencila-cuder.com/#kontakt): Obrazec za povpraševanje, telefon +386 31 380 505 in e-pošta info@sencila-cuder.com.
