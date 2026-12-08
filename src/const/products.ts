@@ -2,6 +2,7 @@ import mosquitoScreens from "@/assets/images/mosquito-screens.webp";
 import rollerBlinds from "@/assets/images/roller-blinds.webp";
 import rollerShutters from "@/assets/images/roller-shutters.webp";
 import venetianBlinds from "@/assets/images/venetian-blinds.webp";
+import verticalBlinds from "@/assets/images/vertical-blinds.webp";
 // Alec Adriano, Pexels License: https://www.pexels.com/photo/36197104/
 import internalBlinds from "@/assets/images/variants/blinds-internal.webp";
 // Tanya Semenchuk, Unsplash License: https://unsplash.com/photos/a-table-and-chairs-in-a-room-EyhmdoIQpCQ
@@ -286,6 +287,37 @@ export const products = [
         question: "Ali lahko rolete vgradite tudi po končani fasadi?",
         answer:
           "Predokenske rolete so lahko primerne tudi za hišo z dokončano fasado. Njihova škatla ostane vidna nad oknom. Pred vgradnjo preverimo mere, prostor za škatlo in vodila ter način pritrditve.",
+      },
+    ],
+  },
+  {
+    slug: "lamelne-zavese",
+    name: "Lamelne zavese",
+    title: "Servis lamelnih zaves",
+    copy: "Popravimo lamelne zavese in vgradimo nove. Z obračanjem navpičnih lamel uravnavate svetlobo in zasebnost.",
+    image: verticalBlinds,
+    alt: "Svetle lamelne zavese z navpičnimi trakovi ob visokem oknu",
+    description:
+      "Servis in montaža lamelnih zaves po vsej Sloveniji. Se lamele ne obračajo ali se zavesa zatika? Preverimo vzrok in predlagamo popravilo.",
+    variants: [],
+    faqs: [
+      {
+        id: "ali-je-mogoce-zamenjati-posamezne-lamele",
+        question: "Ali je mogoče zamenjati samo poškodovane lamele?",
+        answer:
+          "Če je vodilo v dobrem stanju, je lahko dovolj menjava posameznih lamel. Preverimo mere, način pritrditve in razpoložljivost ustreznih lamel.",
+      },
+      {
+        id: "kaj-storiti-ce-se-lamele-ne-obracajo",
+        question: "Kaj storiti, če se lamele ne obračajo ali se zavesa zatika?",
+        answer:
+          "Zavese ne premikajte na silo. Pregledamo vodilo in mehanizem ter preverimo, ali je mogoče zamenjati poškodovani del.",
+      },
+      {
+        id: "kam-se-lamelne-zavese-dobro-podajo",
+        question: "Za katera okna so primerne lamelne zavese?",
+        answer:
+          "Primerne so za široka okna in steklene površine. Lamele lahko obračate ali odmaknete vstran. Pri izmeri preverimo, koliko prostora potrebujejo ob oknu.",
       },
     ],
   },

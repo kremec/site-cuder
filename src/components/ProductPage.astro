@@ -66,51 +66,55 @@ const photoCredits = product.variants.flatMap((variant) =>
       </div>
     </section>
 
-    <section
-      class="bg-orange px-5 md:px-12 xl:px-16 py-16 md:py-20 text-charcoal"
-    >
-      <div class="mx-auto max-w-7xl">
-        <header class="mb-10 grid lg:grid-cols-2 gap-6 lg:gap-20">
-          <h2
-            class="font-display text-4xl md:text-5xl font-black leading-none tracking-tight"
-          >
-            {product.variantsTitle}
-          </h2>
-          <p class="max-w-xl leading-relaxed">{product.variantsIntro}</p>
-        </header>
-        <div class="grid gap-5 sm:grid-cols-2">
-          {
-            product.variants.map((variant) => (
-              <figure class="relative flex min-h-72 flex-col justify-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
-                <Picture
-                  class="absolute inset-0 size-full object-cover saturate-90"
-                  src={variant.image}
-                  alt={variant.alt}
-                  widths={[320, 480, 640, 960]}
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  formats={["avif"]}
-                  fallbackFormat="webp"
-                  quality={60}
-                  loading="lazy"
-                />
-                <div
-                  class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent"
-                  aria-hidden="true"
-                />
-                <figcaption class="relative max-w-prose text-white">
-                  <h3 class="text-2xl font-black leading-tight uppercase">
-                    {variant.name}
-                  </h3>
-                  <p class="mt-2 text-sm leading-relaxed sm:text-base">
-                    {variant.copy}
-                  </p>
-                </figcaption>
-              </figure>
-            ))
-          }
-        </div>
-      </div>
-    </section>
+    {
+      product.variants.length > 0 && (
+        <section
+          class="bg-orange px-5 md:px-12 xl:px-16 py-16 md:py-20 text-charcoal"
+        >
+          <div class="mx-auto max-w-7xl">
+            <header class="mb-10 grid lg:grid-cols-2 gap-6 lg:gap-20">
+              <h2
+                class="font-display text-4xl md:text-5xl font-black leading-none tracking-tight"
+              >
+                {product.variantsTitle}
+              </h2>
+              <p class="max-w-xl leading-relaxed">{product.variantsIntro}</p>
+            </header>
+            <div class="grid gap-5 sm:grid-cols-2">
+              {
+                product.variants.map((variant) => (
+                  <figure class="relative flex min-h-72 flex-col justify-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
+                    <Picture
+                      class="absolute inset-0 size-full object-cover saturate-90"
+                      src={variant.image}
+                      alt={variant.alt}
+                      widths={[320, 480, 640, 960]}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      formats={["avif"]}
+                      fallbackFormat="webp"
+                      quality={60}
+                      loading="lazy"
+                    />
+                    <div
+                      class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent"
+                      aria-hidden="true"
+                    />
+                    <figcaption class="relative max-w-prose text-white">
+                      <h3 class="text-2xl font-black leading-tight uppercase">
+                        {variant.name}
+                      </h3>
+                      <p class="mt-2 text-sm leading-relaxed sm:text-base">
+                        {variant.copy}
+                      </p>
+                    </figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <section class="px-5 md:px-12 xl:px-16 pb-16 md:pb-20">
       <div
