@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const hasVariants = product.variants.length > 0;
 const photoCredits = product.variants.flatMap((variant) =>
   "credit" in variant && variant.credit ? [variant.credit] : [],
 );
@@ -67,7 +68,7 @@ const photoCredits = product.variants.flatMap((variant) =>
     </section>
 
     {
-      product.variants.length > 0 && (
+      hasVariants && (
         <section
           class="bg-orange px-5 md:px-12 xl:px-16 py-16 md:py-20 text-charcoal"
         >
@@ -118,7 +119,10 @@ const photoCredits = product.variants.flatMap((variant) =>
 
     <section class="px-5 md:px-12 xl:px-16 pb-16 md:pb-20">
       <div
-        class="mx-auto grid lg:grid-cols-2 lg:items-center max-w-7xl gap-10 lg:gap-20 border-t border-ink/30 pt-12 md:pt-16"
+        class:list={[
+          "mx-auto grid lg:grid-cols-2 lg:items-center max-w-7xl gap-10 lg:gap-20",
+          hasVariants && "border-t border-ink/30 pt-12 md:pt-16",
+        ]}
       >
         <header>
           <h2

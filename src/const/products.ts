@@ -306,19 +306,31 @@ export const products = [
         id: "ali-je-mogoce-zamenjati-posamezne-lamele",
         question: "Ali je mogoče zamenjati samo poškodovane lamele?",
         answer:
-          "Če je vodilo v dobrem stanju, je lahko dovolj menjava posameznih lamel. Preverimo mere, način pritrditve in razpoložljivost ustreznih lamel.",
+          "Da, če vodilo in mehanizem še dobro delujeta in so na voljo ustrezni trakovi. Zamenjamo lahko posamezne lamele ali vse trakove in obdržimo obstoječe vodilo. Preverimo širino, dolžino in način pritrditve trakov.",
       },
       {
         id: "kaj-storiti-ce-se-lamele-ne-obracajo",
         question: "Kaj storiti, če se lamele ne obračajo ali se zavesa zatika?",
         answer:
-          "Zavese ne premikajte na silo. Pregledamo vodilo in mehanizem ter preverimo, ali je mogoče zamenjati poškodovani del.",
+          "Preden zaveso odmaknete vstran, lamele obrnite pravokotno na okno. Če se ne obračajo ali se zavesa še vedno zatika, je ne premikajte na silo. Preverimo, ali je težava v vodilu, vrvici ali mehanizmu.",
+      },
+      {
+        id: "ali-je-mogoce-zamenjati-spodnje-utezi-ali-povezovalno-verizico",
+        question: "Ali je mogoče zamenjati samo spodnje uteži ali povezovalno verižico?",
+        answer:
+          "Da, če imamo na voljo ustrezen del. Poškodovana utež ali strgana verižica, ki spodaj povezuje lamele, sama po sebi ne pomeni, da potrebujete novo zaveso.",
+      },
+      {
+        id: "kako-ocistiti-lamelne-zavese",
+        question: "Kako očistiti lamelne zavese?",
+        answer:
+          "Prah lahko odstranite, ne da bi lamele sneli: uporabite sesalnik z mehkim nastavkom in nizko močjo. Pri madežih preverite navodila za tkanino. Lamel ne namakajte ali perite v pralnem stroju, razen če proizvajalec to izrecno dovoljuje.",
       },
       {
         id: "za-katera-okna-so-primerne-lamelne-zavese",
         question: "Za katera okna so primerne lamelne zavese?",
         answer:
-          "Primerne so za široka okna in steklene površine. Lamele lahko obračate ali odmaknete vstran. Pri izmeri preverimo, koliko prostora potrebujejo ob oknu.",
+          "Dobro se obnesejo pri širokih oknih in panoramskih stenah. Uporabne so tudi pred balkonskimi vrati, če je ob strani dovolj prostora za odmaknjene lamele. Pri izmeri preverimo, ali se vrata lahko odprejo mimo njih.",
       },
     ],
   },
