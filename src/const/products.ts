@@ -316,7 +316,8 @@ export const products = [
       },
       {
         id: "ali-je-mogoce-zamenjati-spodnje-utezi-ali-povezovalno-verizico",
-        question: "Ali je mogoče zamenjati samo spodnje uteži ali povezovalno verižico?",
+        question:
+          "Ali je mogoče zamenjati samo spodnje uteži ali povezovalno verižico?",
         answer:
           "Da, če imamo na voljo ustrezen del. Poškodovana utež ali strgana verižica, ki spodaj povezuje lamele, sama po sebi ne pomeni, da potrebujete novo zaveso.",
       },
@@ -324,7 +325,7 @@ export const products = [
         id: "kako-ocistiti-lamelne-zavese",
         question: "Kako očistiti lamelne zavese?",
         answer:
-          "Prah lahko odstranite, ne da bi lamele sneli: uporabite sesalnik z mehkim nastavkom in nizko močjo. Pri madežih preverite navodila za tkanino. Lamel ne namakajte ali perite v pralnem stroju, razen če proizvajalec to izrecno dovoljuje.",
+          "Prah lahko odstranite, ne da bi lamele sneli: uporabite sesalnik z mehkim nastavkom in nizko močjo. Pri madežih preverite navodila za tkanino. Lamel ne namakajte in ne perite v pralnem stroju, razen če proizvajalec to izrecno dovoljuje.",
       },
       {
         id: "za-katera-okna-so-primerne-lamelne-zavese",
