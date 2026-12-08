@@ -241,7 +241,7 @@ export const products = [
     slug: "rolete",
     name: "Rolete",
     title: "Servis rolet",
-    copy: "Popravimo rolete ter po meri izdelamo in vgradimo nove predokenske ali podometne rolete.",
+    copy: "Popravimo rolete. Nove izdelamo po meri in vgradimo v predokenski ali podometni izvedbi.",
     image: rollerShutters,
     alt: "Spuščene zunanje rolete na oknih sodobne hiše",
     description:
