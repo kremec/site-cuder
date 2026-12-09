@@ -1,0 +1,346 @@
+---
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import { CONTACT_EMAIL_LINK, CONTACT_PHONE_LINK } from "@/const/names";
+
+const services = [
+  {
+    label: "Servis ali popravilo senčila",
+    title: "Kaj je narobe s senčilom?",
+    hint: "Opišite, kaj ne deluje, da vam lahko predlagamo popravilo.",
+    placeholder: "Npr. zunanja žaluzija se ne dvigne več.",
+  },
+  {
+    label: "Izdelava ali montaža novega senčila",
+    title: "Kakšno senčilo potrebujete?",
+    hint: "Povejte, kaj želite zasenčiti, da vam lahko predlagamo primerno senčilo.",
+    placeholder: "Npr. iščem zatemnitveni rolo za spalnico.",
+  },
+  {
+    label: "Nekaj drugega",
+    title: "Nam lahko poveste več?",
+    hint: "Na kratko opišite vprašanje, da vam lahko svetujemo.",
+    placeholder: "Npr. zanima me, katera senčila so primerna za balkon.",
+  },
+];
+const questions = [
+  {
+    name: "message",
+    title: "Nam lahko poveste več?",
+    hint: "",
+    rows: 4,
+    maxlength:
+      4000 - Math.max(...services.map(({ label }) => label.length)) - 2,
+    required: true,
+  },
+  {
+    name: "location",
+    title: "Kje potrebujete storitev?",
+    hint: "Kraj nam pomaga načrtovati ogled. Ta korak lahko preskočite.",
+    placeholder: "Npr. Ljubljana",
+    maxlength: 200,
+  },
+  {
+    name: "name",
+    title: "Kako vam je ime?",
+    hint: "Vpišite ime in priimek, da vas lahko naslovimo.",
+    placeholder: "Ime in priimek",
+    autocomplete: "name",
+    maxlength: 100,
+    required: true,
+  },
+  {
+    name: "contact",
+    title: "Kako vas lahko dosežemo?",
+    hint: "Vpišite telefonsko številko ali e-poštni naslov, da vam lahko odgovorimo.",
+    placeholder: "Telefon ali e-pošta",
+    maxlength: 200,
+    required: true,
+  },
+];
+const stepCount = questions.length + 1;
+---
+
+<div
+  class="min-w-0 self-start border border-ink bg-white/25"
+  id="povprasevanje"
+  tabindex="-1"
+>
+  <form
+    aria-label="Kontaktni obrazec"
+    action="/api/contact"
+    method="post"
+    novalidate
+    data-contact-form
+  >
+    <div class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
+      <p class="text-sm font-bold tracking-wider">POVPRAŠEVANJE</p>
+      <p
+        class="text-sm font-bold"
+        aria-live="polite"
+        aria-atomic="true"
+        data-contact-count
+      >
+        Korak 1 od {stepCount}
+      </p>
+    </div>
+    <div class="h-1 bg-ink/10" aria-hidden="true">
+      <div
+        class="h-full bg-orange"
+        style={{ width: `${100 / stepCount}%` }}
+        data-contact-progress
+      ></div>
+    </div>
+
+    <div class="grid items-start px-5 py-6 sm:px-7">
+      <fieldset
+        class="col-start-1 row-start-1 min-w-0 inert:invisible"
+        aria-describedby="contact-service-hint"
+        data-contact-step
+        disabled
+      >
+        <legend
+          class="font-display text-2xl font-black leading-tight sm:text-3xl"
+        >
+          Pri čem vam lahko pomagamo?
+        </legend>
+        <p class="mt-2 mb-4 text-ink/80" id="contact-service-hint">
+          Izberite storitev za nadaljevanje.
+        </p>
+        <div class="grid gap-2">
+          {
+            services.map(({ label, title, hint, placeholder }) => (
+              <button
+                class="flex min-h-12 items-center justify-between gap-3 border border-ink/35 bg-white/45 px-4 py-2 text-left font-bold enabled:cursor-pointer aria-[current]:inset-ring disabled:opacity-60"
+                type="button"
+                value={label}
+                data-title={title}
+                data-hint={hint}
+                data-placeholder={placeholder}
+              >
+                {label}
+                <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+              </button>
+            ))
+          }
+        </div>
+        <noscript>
+          <p class="mt-4">
+            Za povpraševanje nas <a class="underline" href={CONTACT_PHONE_LINK}
+              >pokličite</a
+            > ali nam <a class="underline" href={CONTACT_EMAIL_LINK}>pišite</a>.
+          </p>
+        </noscript>
+      </fieldset>
+      {
+        questions.map(({ name, title, hint, rows, ...input }) => {
+          const Field = rows ? "textarea" : "input";
+          return (
+            <div
+              class="col-start-1 row-start-1 inert:invisible"
+              data-contact-step
+              inert
+            >
+              <label
+                class="block font-display text-2xl font-black leading-tight sm:text-3xl"
+                for={`contact-${name}`}
+              >
+                {title}
+              </label>
+              <p class="mt-2 mb-4 text-ink/80" id={`contact-${name}-hint`}>
+                {hint}
+              </p>
+              <Field
+                class="block w-full border border-ink/40 bg-white/45 px-4 py-3 focus:border-ink focus-visible:-outline-offset-2!"
+                id={`contact-${name}`}
+                aria-describedby={`contact-${name}-hint`}
+                name={name}
+                rows={rows}
+                enterkeyhint={
+                  rows ? undefined : name === "contact" ? "send" : "next"
+                }
+                {...input}
+              />
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <div role="alert">
+      <p class="px-5 pb-3 font-bold sm:px-7" data-contact-error hidden>
+        Pošiljanje ni uspelo. Poskusite znova ali nas
+        <a class="underline" href={CONTACT_PHONE_LINK}>pokličite</a>.
+      </p>
+    </div>
+    <div
+      class="flex justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
+      data-contact-actions
+      hidden
+    >
+      <button
+        class="mr-auto min-h-12 cursor-pointer px-2 font-bold disabled:opacity-60"
+        type="button"
+        data-contact-back
+      >
+        <ArrowLeft class="mr-1 inline size-4" aria-hidden="true" />
+        Nazaj
+      </button>
+      <button
+        class="min-h-12 cursor-pointer bg-brand px-4 font-bold text-white focus-visible:outline-ink! disabled:opacity-60"
+        type="submit"
+      >
+        Naprej
+      </button>
+    </div>
+  </form>
+  <div data-contact-success hidden>
+    <div class="bg-brand px-5 py-6 text-cream sm:px-7 sm:py-7">
+      <p class="text-sm font-bold tracking-wider">POSLANO</p>
+      <h3
+        class="mt-2 font-display text-3xl font-black leading-tight sm:text-4xl"
+        tabindex="-1"
+      >
+        Povpraševanje prejeto
+      </h3>
+      <p class="mt-3 leading-relaxed">
+        Hvala za sporočilo. Oglasili se vam bomo.
+      </p>
+    </div>
+    <dl class="px-5 py-6 sm:px-7">
+      <dt class="text-sm text-ink/75">Kontakt za odgovor</dt>
+      <dd class="mt-1 wrap-anywhere font-bold" data-contact-reply></dd>
+    </dl>
+    <div class="border-t border-ink/20 px-5 py-4 sm:px-7">
+      <button
+        class="inline-flex min-h-12 cursor-pointer items-center gap-2 font-bold underline underline-offset-4"
+        type="button"
+      >
+        Novo povpraševanje
+        <ArrowRight class="size-4" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  declare const posthog: { capture: (event: string) => void };
+
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]")!;
+  const steps = [...form.querySelectorAll<HTMLElement>("[data-contact-step]")];
+  const progress = form.querySelector<HTMLElement>("[data-contact-progress]")!;
+  const count = form.querySelector("[data-contact-count]")!;
+  const serviceStep = form.querySelector("fieldset")!;
+  const choices = serviceStep.querySelectorAll("button");
+  const messageField = form.querySelector("textarea")!;
+  const messageLabel = messageField.labels![0];
+  const messageHint = form.querySelector("#contact-message-hint")!;
+  const locationField =
+    form.querySelector<HTMLInputElement>("#contact-location")!;
+  const actions = form.querySelector<HTMLElement>("[data-contact-actions]")!;
+  const back = form.querySelector<HTMLButtonElement>("[data-contact-back]")!;
+  const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  const error = form.querySelector<HTMLElement>("[data-contact-error]")!;
+  const success = document.querySelector<HTMLElement>(
+    "[data-contact-success]",
+  )!;
+  const reply = success.querySelector("[data-contact-reply]")!;
+  let choice: HTMLButtonElement | undefined;
+  let step = 0;
+
+  function updateAction() {
+    button.textContent =
+      step === steps.length - 1
+        ? "Pošlji povpraševanje"
+        : steps[step].contains(locationField) && !locationField.value.trim()
+          ? "Preskoči"
+          : "Naprej";
+  }
+
+  function showStep(index: number) {
+    steps[step].inert = true;
+    step = index;
+    const panel = steps[step];
+    panel.inert = false;
+    progress.style.width = `${((step + 1) / steps.length) * 100}%`;
+    count.textContent = `Korak ${step + 1} od ${steps.length}`;
+    actions.hidden = step === 0;
+    updateAction();
+    error.hidden = true;
+    const target =
+      step === 0
+        ? (choice ?? choices[0])
+        : panel.querySelector<HTMLElement>("input, textarea")!;
+    target.focus();
+  }
+
+  for (const option of choices) {
+    option.addEventListener("click", () => {
+      choice?.removeAttribute("aria-current");
+      choice = option;
+      option.setAttribute("aria-current", "true");
+      messageLabel.textContent = option.dataset.title!;
+      messageHint.textContent = option.dataset.hint!;
+      messageField.placeholder = option.dataset.placeholder!;
+      showStep(1);
+    });
+  }
+  serviceStep.disabled = false;
+  locationField.addEventListener("input", updateAction);
+  back.addEventListener("click", () => showStep(step - 1));
+  success.querySelector("button")!.addEventListener("click", () => {
+    choice?.removeAttribute("aria-current");
+    choice = undefined;
+    reply.textContent = "";
+    success.hidden = true;
+    form.hidden = false;
+    showStep(0);
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled || !choice || step === 0) return;
+
+    const field = steps[step].querySelector<
+      HTMLInputElement | HTMLTextAreaElement
+    >("input, textarea")!;
+    field.value = field.value.trim();
+    if (!field.reportValidity()) return;
+
+    if (step < steps.length - 1) {
+      showStep(step + 1);
+      return;
+    }
+
+    const { message, ...details } = Object.fromEntries(new FormData(form));
+    button.disabled = back.disabled = field.readOnly = true;
+    button.textContent = "Pošiljanje …";
+    error.hidden = true;
+    form.setAttribute("aria-busy", "true");
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...details,
+          message: `${choice.value}\n\n${message}`,
+        }),
+      });
+      if (response.status !== 202) throw new Error("Send failed");
+    } catch {
+      error.hidden = false;
+      return;
+    } finally {
+      button.disabled = back.disabled = field.readOnly = false;
+      updateAction();
+      form.removeAttribute("aria-busy");
+    }
+
+    reply.textContent = field.value;
+    form.reset();
+    form.hidden = true;
+    success.hidden = false;
+    success.querySelector("h3")!.focus();
+    if (typeof posthog !== "undefined") posthog.capture("inquiry_submitted");
+  });
+</script>
