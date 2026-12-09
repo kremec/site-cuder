@@ -9,20 +9,26 @@ import {
 } from "@/const/names";
 
 const services = [
-  "Servis ali popravilo senčila",
-  "Izdelava ali montaža novega senčila",
-  "Nekaj drugega",
+  {
+    label: "Servis ali popravilo senčila",
+    title: "Kaj je narobe s senčilom?",
+    hint: "Opišite, kaj ne deluje, da vam lahko predlagamo popravilo.",
+    placeholder: "Npr. zunanja žaluzija se ne dvigne več.",
+  },
+  {
+    label: "Izdelava ali montaža novega senčila",
+    title: "Kakšno senčilo potrebujete?",
+    hint: "Povejte, kaj želite zasenčiti, da vam lahko predlagamo primerno senčilo.",
+    placeholder: "Npr. iščem zatemnitveni rolo za spalnico.",
+  },
+  {
+    label: "Nekaj drugega",
+    title: "Nam lahko poveste več?",
+    hint: "Na kratko opišite vprašanje, da vam lahko svetujemo.",
+    placeholder: "Npr. zanima me, katera senčila so primerna za balkon.",
+  },
 ];
 const questions = [
-  {
-    name: "message",
-    title: "Nam lahko poveste več?",
-    hint: "Na kratko opišite težavo ali želeno senčilo, da vam lahko predlagamo rešitev.",
-    placeholder: "Npr. zunanja žaluzija se ne dvigne več.",
-    maxlength:
-      4000 - Math.max(...services.map((service) => service.length)) - 2,
-    required: true,
-  },
   {
     name: "location",
     title: "Kje potrebujete storitev?",
@@ -48,7 +54,7 @@ const questions = [
     required: true,
   },
 ];
-const stepCount = questions.length + 1;
+const stepCount = questions.length + 2;
 const answerClass =
   "block w-full border border-ink/40 bg-white/45 px-4 py-3 text-base placeholder:text-ink/60 focus:border-ink";
 ---
@@ -99,7 +105,11 @@ const answerClass =
       </dl>
     </div>
 
-    <div class="grid min-w-0 self-start border border-ink bg-white/25">
+    <div
+      class="grid min-w-0 self-start border border-ink bg-white/25"
+      id="povprasevanje"
+      tabindex="-1"
+    >
       <form
         class="col-start-1 row-start-1 inert:invisible"
         aria-label="Kontaktni obrazec"
@@ -136,25 +146,64 @@ const answerClass =
               Pri čem vam lahko pomagamo?
             </legend>
             <p class="mt-2 mb-4 text-ink/80" id="contact-service-hint">
-              Izberite, kaj vas zanima.
+              Izberite storitev za nadaljevanje.
             </p>
             <div class="grid gap-2">
               {
-                services.map((service) => (
-                  <label class="flex min-h-12 cursor-pointer items-center gap-3 border border-ink/35 bg-white/45 px-4 py-2 font-bold hover:border-ink has-checked:border-brand has-checked:bg-brand/10">
-                    <input
-                      class="size-4 shrink-0 accent-brand"
-                      type="radio"
-                      name="service"
-                      value={service}
-                      required
+                services.map(({ label, title, hint, placeholder }) => (
+                  <button
+                    class="group flex min-h-12 cursor-pointer items-center justify-between gap-3 border border-ink/35 bg-white/45 px-4 py-2 text-left font-bold hover:border-ink active:bg-brand/10 aria-[current=true]:border-brand aria-[current=true]:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-60"
+                    type="button"
+                    value={label}
+                    data-contact-service
+                    data-title={title}
+                    data-hint={hint}
+                    data-placeholder={placeholder}
+                    disabled
+                  >
+                    {label}
+                    <ArrowRight
+                      class="size-4 shrink-0 group-aria-[current=true]:hidden"
+                      aria-hidden="true"
                     />
-                    {service}
-                  </label>
+                    <Check
+                      class="hidden size-4 shrink-0 group-aria-[current=true]:block"
+                      aria-hidden="true"
+                    />
+                  </button>
                 ))
               }
             </div>
+            <noscript>
+              <p class="mt-4">
+                Za povpraševanje nas <a
+                  class="underline"
+                  href={CONTACT_PHONE_LINK}>pokličite</a
+                > ali nam <a class="underline" href={CONTACT_EMAIL_LINK}>pišite</a
+                >.
+              </p>
+            </noscript>
           </fieldset>
+          <div data-contact-step inert>
+            <label
+              class="block font-display text-2xl font-black leading-tight sm:text-3xl"
+              for="contact-message"
+            >
+              Nam lahko poveste več?
+            </label>
+            <p class="mt-2 mb-4 text-ink/80" id="contact-message-hint"></p>
+            <textarea
+              class={answerClass}
+              id="contact-message"
+              aria-describedby="contact-message-hint"
+              name="message"
+              maxlength={4000 -
+                Math.max(...services.map(({ label }) => label.length)) -
+                2}
+              rows="4"
+              required
+            ></textarea>
+          </div>
           {
             questions.map(
               ({
@@ -176,31 +225,18 @@ const answerClass =
                   <p class="mt-2 mb-4 text-ink/80" id={`contact-${name}-hint`}>
                     {hint}
                   </p>
-                  {name === "message" ? (
-                    <textarea
-                      class={answerClass}
-                      id={`contact-${name}`}
-                      aria-describedby={`contact-${name}-hint`}
-                      name={name}
-                      placeholder={placeholder}
-                      maxlength={maxlength}
-                      rows="4"
-                      required={required}
-                    />
-                  ) : (
-                    <input
-                      class={answerClass}
-                      id={`contact-${name}`}
-                      aria-describedby={`contact-${name}-hint`}
-                      name={name}
-                      type="text"
-                      autocomplete={autocomplete}
-                      enterkeyhint={name === "contact" ? "send" : "next"}
-                      placeholder={placeholder}
-                      maxlength={maxlength}
-                      required={required}
-                    />
-                  )}
+                  <input
+                    class={answerClass}
+                    id={`contact-${name}`}
+                    aria-describedby={`contact-${name}-hint`}
+                    name={name}
+                    type="text"
+                    autocomplete={autocomplete}
+                    enterkeyhint={name === "contact" ? "send" : "next"}
+                    placeholder={placeholder}
+                    maxlength={maxlength}
+                    required={required}
+                  />
                 </div>
               ),
             )
@@ -221,12 +257,13 @@ const answerClass =
         </template>
         <div
           class="flex justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
+          data-contact-actions
+          hidden
         >
           <button
             class="mr-auto min-h-12 cursor-pointer px-2 font-bold hover:underline disabled:opacity-60"
             type="button"
             data-contact-back
-            hidden
           >
             <ArrowLeft class="mr-1 inline size-4" aria-hidden="true" />
             Nazaj
@@ -255,7 +292,8 @@ const answerClass =
           Povpraševanje prejeto
         </h3>
         <p class="mt-2 max-w-sm leading-relaxed">
-          Hvala za sporočilo. Odgovorili vam bomo po telefonu ali e-pošti.
+          Hvala za sporočilo. Kontakt za odgovor:
+          <strong class="wrap-anywhere" data-contact-reply></strong>
         </p>
         <button
           class="mt-4 min-h-12 cursor-pointer font-bold underline underline-offset-4"
@@ -300,6 +338,16 @@ const answerClass =
   const steps = [...form.querySelectorAll<HTMLElement>("[data-contact-step]")];
   const progress = form.querySelector("progress")!;
   const count = form.querySelector("[data-contact-count]")!;
+  const choices = [
+    ...form.querySelectorAll<HTMLButtonElement>("[data-contact-service]"),
+  ];
+  const messageLabel = form.querySelector('label[for="contact-message"]')!;
+  const messageHint = form.querySelector("#contact-message-hint")!;
+  const messageField =
+    form.querySelector<HTMLTextAreaElement>("#contact-message")!;
+  const locationField =
+    form.querySelector<HTMLInputElement>("#contact-location")!;
+  const actions = form.querySelector<HTMLElement>("[data-contact-actions]")!;
   const back = form.querySelector<HTMLButtonElement>("[data-contact-back]")!;
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
   const action = button.querySelector("[data-contact-action]")!;
@@ -310,7 +358,18 @@ const answerClass =
   const success = document.querySelector<HTMLElement>(
     "[data-contact-success]",
   )!;
+  const reply = success.querySelector("[data-contact-reply]")!;
+  let choice: HTMLButtonElement | undefined;
   let step = 0;
+
+  function updateAction() {
+    action.textContent =
+      step === steps.length - 1
+        ? "Pošlji povpraševanje"
+        : steps[step].contains(locationField) && !locationField.value.trim()
+          ? "Preskoči"
+          : "Naprej";
+  }
 
   function showStep(index: number) {
     steps[step].inert = true;
@@ -319,17 +378,35 @@ const answerClass =
     panel.inert = false;
     progress.value = step + 1;
     count.textContent = `${step + 1} od ${steps.length}`;
-    back.hidden = step === 0;
-    action.textContent =
-      step === steps.length - 1 ? "Pošlji povpraševanje" : "Naprej";
+    actions.hidden = step === 0;
+    updateAction();
     error.textContent = "";
-    (panel.querySelector<HTMLElement>("input:checked") ??
-      panel.querySelector<HTMLElement>("input, textarea"))!.focus();
+    const target =
+      step === 0
+        ? (choice ?? choices[0])
+        : panel.querySelector<HTMLElement>("input, textarea")!;
+    target.focus();
   }
 
+  for (const option of choices) {
+    option.disabled = false;
+    option.addEventListener("click", () => {
+      choice?.removeAttribute("aria-current");
+      choice = option;
+      choice.setAttribute("aria-current", "true");
+      messageLabel.textContent = choice.dataset.title!;
+      messageHint.textContent = choice.dataset.hint!;
+      messageField.placeholder = choice.dataset.placeholder!;
+      showStep(1);
+    });
+  }
   button.disabled = false;
+  locationField.addEventListener("input", updateAction);
   back.addEventListener("click", () => showStep(step - 1));
   success.querySelector("button")!.addEventListener("click", () => {
+    choice?.removeAttribute("aria-current");
+    choice = undefined;
+    reply.textContent = "";
     success.inert = true;
     form.inert = false;
     showStep(0);
@@ -337,12 +414,12 @@ const answerClass =
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (button.disabled) return;
+    if (button.disabled || !choice || step === 0) return;
 
     const field = steps[step].querySelector<
       HTMLInputElement | HTMLTextAreaElement
     >("input, textarea")!;
-    if (field.type !== "radio") field.value = field.value.trim();
+    field.value = field.value.trim();
     if (!field.reportValidity()) return;
 
     if (step < steps.length - 1) {
@@ -350,7 +427,7 @@ const answerClass =
       return;
     }
 
-    const { service, message, ...details } = Object.fromEntries(
+    const { message, ...details } = Object.fromEntries(
       new FormData(form),
     );
     button.disabled = back.disabled = field.readOnly = true;
@@ -364,7 +441,7 @@ const answerClass =
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...details,
-          message: `${service}\n\n${message}`,
+          message: `${choice.value}\n\n${message}`,
         }),
       });
       if (response.status !== 202) throw new Error("Send failed");
@@ -377,6 +454,7 @@ const answerClass =
       form.removeAttribute("aria-busy");
     }
 
+    reply.textContent = field.value;
     form.reset();
     form.inert = true;
     success.inert = false;
