@@ -23,9 +23,11 @@ const services = [
   },
 ];
 const questions = [
+  // The chosen service supplies this prompt. The API message starts with its label
+  // and a blank line, both of which count toward the worker's message limit.
   {
     name: "message",
-    title: "Nam lahko poveste več?",
+    title: "",
     hint: "",
     rows: 4,
     maxlength:
@@ -85,6 +87,7 @@ const stepCount = questions.length + 1;
       </div>
     </div>
 
+    {/* Inactive questions reserve space to keep Back and Next in place. */}
     <div class="grid items-start px-5 py-6 sm:px-7">
       <fieldset
         class="col-start-1 row-start-1 min-w-0 inert:invisible"
@@ -126,8 +129,9 @@ const stepCount = questions.length + 1;
         </noscript>
       </fieldset>
       {
-        questions.map(({ name, title, hint, rows, ...input }) => {
+        questions.map(({ name, title, hint, rows, ...input }, index) => {
           const Field = rows ? "textarea" : "input";
+          const enterKeyHint = index === questions.length - 1 ? "send" : "next";
           return (
             <div
               class="col-start-1 row-start-1 inert:invisible"
@@ -149,9 +153,7 @@ const stepCount = questions.length + 1;
                 aria-describedby={`contact-${name}-hint`}
                 name={name}
                 rows={rows}
-                enterkeyhint={
-                  rows ? undefined : name === "contact" ? "send" : "next"
-                }
+                enterkeyhint={rows ? undefined : enterKeyHint}
                 {...input}
               />
             </div>
@@ -234,7 +236,7 @@ const stepCount = questions.length + 1;
     "[data-contact-actions]",
   )!;
   const back = actions.querySelector("[data-contact-back]")!;
-  const button = actions.querySelector("button[type=submit]")!;
+  const submitButton = actions.querySelector("button[type=submit]")!;
   const error = form.querySelector<HTMLElement>("[data-contact-error]")!;
   const success = document.querySelector<HTMLElement>(
     "[data-contact-success]",
@@ -250,7 +252,7 @@ const stepCount = questions.length + 1;
     serviceStep.querySelector<HTMLButtonElement>("[aria-current]");
 
   function updateAction() {
-    button.textContent =
+    submitButton.textContent =
       step === lastStep
         ? "Pošlji povpraševanje"
         : activeField() === locationField && !locationField.value.trim()
@@ -309,7 +311,7 @@ const stepCount = questions.length + 1;
       `${selectedService()!.value}\n\n${values.get("message")}`,
     );
     actions.disabled = field.readOnly = true;
-    button.textContent = "Pošiljanje …";
+    submitButton.textContent = "Pošiljanje …";
     error.hidden = true;
     form.setAttribute("aria-busy", "true");
 
@@ -329,7 +331,7 @@ const stepCount = questions.length + 1;
       form.removeAttribute("aria-busy");
     }
 
-    reply.textContent = field.value;
+    reply.textContent = values.get("contact") as string;
     form.hidden = true;
     form.reset();
     success.hidden = false;
