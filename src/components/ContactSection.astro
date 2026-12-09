@@ -106,12 +106,12 @@ const answerClass =
     </div>
 
     <div
-      class="grid min-w-0 self-start border border-ink bg-white/25"
+      class="min-w-0 self-start border border-ink bg-white/25"
       id="povprasevanje"
       tabindex="-1"
     >
       <form
-        class="col-start-1 row-start-1 inert:invisible"
+        class="inert:hidden"
         aria-label="Kontaktni obrazec"
         action="/api/contact"
         method="post"
@@ -278,35 +278,42 @@ const answerClass =
           </button>
         </div>
       </form>
-      <div
-        class="col-start-1 row-start-1 content-center px-5 py-8 inert:invisible sm:px-7"
-        data-contact-success
-        inert
-      >
-        <div
-          class="mb-5 grid size-12 place-items-center bg-brand/10 text-brand"
-        >
-          <Check class="size-6" aria-hidden="true" />
+      <div class="inert:hidden" data-contact-success inert>
+        <div class="bg-brand px-5 py-6 text-cream sm:px-7 sm:py-7">
+          <p class="text-sm font-bold tracking-wider">POSLANO</p>
+          <h3
+            class="mt-2 font-display text-3xl font-black leading-tight sm:text-4xl"
+            tabindex="-1"
+          >
+            Povpraševanje prejeto
+          </h3>
+          <p class="mt-3 leading-relaxed">
+            Hvala za sporočilo. Oglasili se vam bomo.
+          </p>
         </div>
-        <h3 class="font-display text-3xl font-black" tabindex="-1">
-          Povpraševanje prejeto
-        </h3>
-        <p class="mt-2 max-w-sm leading-relaxed">
-          Hvala za sporočilo. Kontakt za odgovor:
-          <strong class="wrap-anywhere" data-contact-reply></strong>
-        </p>
-        <button
-          class="mt-4 min-h-12 cursor-pointer font-bold underline underline-offset-4"
-          type="button"
-        >
-          Novo povpraševanje
-        </button>
+        <dl class="px-5 py-6 sm:px-7">
+          <dt class="text-sm text-ink/75">Kontakt za odgovor</dt>
+          <dd class="mt-1 wrap-anywhere font-bold" data-contact-reply></dd>
+        </dl>
+        <div class="border-t border-ink/20 px-5 py-4 sm:px-7">
+          <button
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2 font-bold underline underline-offset-4"
+            type="button"
+          >
+            Novo povpraševanje
+            <ArrowRight class="size-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
+  :is(input, textarea):focus-visible {
+    outline-offset: -2px;
+  }
+
   /* Stack the questions so the buttons stay in place as the copy wraps. */
   [data-contact-step] {
     grid-area: 1 / 1;
