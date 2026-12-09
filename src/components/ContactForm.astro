@@ -190,19 +190,20 @@ const stepCount = questions.length + 1;
     </fieldset>
   </form>
   <div data-contact-success hidden>
-    <div class="bg-brand px-5 py-6 text-cream sm:px-7 sm:py-7">
+    <div class="flex items-center justify-between gap-4 px-5 py-2.5 text-xs font-bold sm:px-7">
+      <p class="tracking-wider">POVPRAŠEVANJE</p>
+      <p>Poslano</p>
+    </div>
+    <div class="h-1 bg-orange" aria-hidden="true"></div>
+    <div class="px-5 py-4 sm:px-7">
       <h3
-        class="font-display text-3xl font-black leading-tight sm:text-4xl"
+        class="font-display text-2xl font-black leading-tight sm:text-3xl"
         tabindex="-1"
       >
-        Povpraševanje prejeto
+        Prejeli smo vaše sporočilo
       </h3>
     </div>
-    <dl class="px-5 py-6 sm:px-7">
-      <dt class="text-sm text-ink/75">Kontakt za odgovor</dt>
-      <dd class="mt-1 wrap-anywhere font-bold" data-contact-reply></dd>
-    </dl>
-    <div class="border-t border-ink/20 px-5 py-4 sm:px-7">
+    <div class="border-t border-ink/20 px-5 sm:px-7">
       <button
         class="inline-flex min-h-12 cursor-pointer items-center gap-2 font-bold underline underline-offset-4"
         type="button"
@@ -237,7 +238,6 @@ const stepCount = questions.length + 1;
   const success = document.querySelector<HTMLElement>(
     "[data-contact-success]",
   )!;
-  const reply = success.querySelector("[data-contact-reply]")!;
   let step = 0;
   const lastStep = steps.length - 1;
   const activeField = () =>
@@ -283,7 +283,6 @@ const stepCount = questions.length + 1;
   back.addEventListener("click", () => showStep(step - 1));
   success.querySelector("button")!.addEventListener("click", () => {
     selectedService()?.removeAttribute("aria-current");
-    reply.textContent = "";
     success.hidden = true;
     form.hidden = false;
     showStep(0);
@@ -327,7 +326,6 @@ const stepCount = questions.length + 1;
       form.removeAttribute("aria-busy");
     }
 
-    reply.textContent = values.get("contact") as string;
     form.hidden = true;
     form.reset();
     success.hidden = false;
