@@ -10,14 +10,14 @@ import {
 
 const services = [
   "Servis ali popravilo senčila",
-  "Montaža novega senčila",
+  "Izdelava ali montaža novega senčila",
   "Nekaj drugega",
 ];
 const questions = [
   {
     name: "message",
     title: "Nam lahko poveste več?",
-    hint: "Na kratko opišite težavo ali povejte, kakšno senčilo iščete.",
+    hint: "Na kratko opišite težavo ali želeno senčilo, da vam lahko predlagamo rešitev.",
     placeholder: "Npr. zunanja žaluzija se ne dvigne več.",
     maxlength:
       4000 - Math.max(...services.map((service) => service.length)) - 2,
@@ -110,7 +110,11 @@ const answerClass =
       >
         <div class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
           <p class="text-sm font-bold tracking-wider">POVPRAŠEVANJE</p>
-          <p class="text-sm font-bold tabular-nums" aria-live="polite">
+          <p
+            class="text-sm font-bold tabular-nums"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Korak <span data-contact-count>1 od {stepCount}</span>
           </p>
         </div>
@@ -209,6 +213,12 @@ const answerClass =
           data-contact-error
         >
         </p>
+        <template data-contact-error-message>
+          Pošiljanje ni uspelo. Poskusite znova ali nas
+          <a class="underline underline-offset-4" href={CONTACT_PHONE_LINK}
+            >pokličite</a
+          >.
+        </template>
         <div
           class="flex justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
         >
@@ -294,6 +304,9 @@ const answerClass =
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
   const action = button.querySelector("[data-contact-action]")!;
   const error = form.querySelector("[data-contact-error]")!;
+  const errorMessage = form.querySelector<HTMLTemplateElement>(
+    "[data-contact-error-message]",
+  )!;
   const success = document.querySelector<HTMLElement>(
     "[data-contact-success]",
   )!;
@@ -356,8 +369,7 @@ const answerClass =
       });
       if (response.status !== 202) throw new Error("Send failed");
     } catch {
-      error.textContent =
-        "Pošiljanje ni uspelo. Poskusite znova ali nas pokličite.";
+      error.replaceChildren(errorMessage.content.cloneNode(true));
       return;
     } finally {
       button.disabled = back.disabled = field.readOnly = false;
