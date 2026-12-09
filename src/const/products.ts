@@ -2,6 +2,8 @@ import mosquitoScreens from "@/assets/images/mosquito-screens.webp";
 import rollerBlinds from "@/assets/images/roller-blinds.webp";
 import rollerShutters from "@/assets/images/roller-shutters.webp";
 import venetianBlinds from "@/assets/images/venetian-blinds.webp";
+// Product illustration generated with OpenAI ImageGen.
+import verticalBlinds from "@/assets/images/vertical-blinds.webp";
 // Alec Adriano, Pexels License: https://www.pexels.com/photo/36197104/
 import internalBlinds from "@/assets/images/variants/blinds-internal.webp";
 // Tanya Semenchuk, Unsplash License: https://unsplash.com/photos/a-table-and-chairs-in-a-room-EyhmdoIQpCQ
@@ -286,6 +288,50 @@ export const products = [
         question: "Ali lahko rolete vgradite tudi po končani fasadi?",
         answer:
           "Predokenske rolete so lahko primerne tudi za hišo z dokončano fasado. Njihova škatla ostane vidna nad oknom. Pred vgradnjo preverimo mere, prostor za škatlo in vodila ter način pritrditve.",
+      },
+    ],
+  },
+  {
+    slug: "lamelne-zavese",
+    name: "Lamelne zavese",
+    title: "Servis lamelnih zaves",
+    copy: "Popravimo lamelne zavese in vgradimo nove. Z obračanjem navpičnih lamel uravnavate svetlobo in zasebnost.",
+    image: verticalBlinds,
+    alt: "Svetle lamelne zavese z navpičnimi trakovi ob visokem oknu",
+    description:
+      "Servis in montaža lamelnih zaves po vsej Sloveniji. Se lamele ne obračajo ali se zavesa zatika? Preverimo vzrok in predlagamo popravilo.",
+    variants: [],
+    faqs: [
+      {
+        id: "ali-je-mogoce-zamenjati-posamezne-lamele",
+        question: "Ali je mogoče zamenjati samo poškodovane lamele?",
+        answer:
+          "Da, če vodilo in mehanizem še dobro delujeta in so na voljo ustrezni trakovi. Zamenjamo lahko posamezne lamele ali vse trakove in obdržimo obstoječe vodilo. Preverimo širino, dolžino in način pritrditve trakov.",
+      },
+      {
+        id: "kaj-storiti-ce-se-lamele-ne-obracajo",
+        question: "Kaj storiti, če se lamele ne obračajo ali se zavesa zatika?",
+        answer:
+          "Preden zaveso odmaknete vstran, lamele obrnite pravokotno na okno. Če se ne obračajo ali se zavesa še vedno zatika, je ne premikajte na silo. Preverimo, ali je težava v vodilu, vrvici ali mehanizmu.",
+      },
+      {
+        id: "ali-je-mogoce-zamenjati-spodnje-utezi-ali-povezovalno-verizico",
+        question:
+          "Ali je mogoče zamenjati samo spodnje uteži ali povezovalno verižico?",
+        answer:
+          "Da, če imamo na voljo ustrezen del. Poškodovana utež ali strgana verižica, ki spodaj povezuje lamele, sama po sebi ne pomeni, da potrebujete novo zaveso.",
+      },
+      {
+        id: "kako-ocistiti-lamelne-zavese",
+        question: "Kako očistiti lamelne zavese?",
+        answer:
+          "Prah lahko odstranite, ne da bi lamele sneli: uporabite sesalnik z mehkim nastavkom in nizko močjo. Pri madežih preverite navodila za tkanino. Lamel ne namakajte in ne perite v pralnem stroju, razen če proizvajalec to izrecno dovoljuje.",
+      },
+      {
+        id: "za-katera-okna-so-primerne-lamelne-zavese",
+        question: "Za katera okna so primerne lamelne zavese?",
+        answer:
+          "Dobro se obnesejo pri širokih oknih in panoramskih stenah. Uporabne so tudi pred balkonskimi vrati, če je ob strani dovolj prostora za odmaknjene lamele. Pri izmeri preverimo, ali se vrata lahko odprejo mimo njih.",
       },
     ],
   },
