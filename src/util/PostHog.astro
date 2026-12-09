@@ -97,7 +97,6 @@
         document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
       openedFromSettings = false;
       if (next === "allow") startAnalytics();
-      else if (analyticsStarted) location.reload();
     });
   }
 
@@ -119,6 +118,15 @@
         disable_session_recording: true,
         before_send: (event: unknown) =>
           readChoice() === "allow" ? event : null,
+        // Check consent at dispatch too: queued events and retries skip before_send.
+        disable_beacon: true,
+        fetch_options: {
+          get signal() {
+            return readChoice() === "allow"
+              ? AbortSignal.timeout(60_000)
+              : AbortSignal.abort();
+          },
+        },
       });
     };
     document.head.append(script);
