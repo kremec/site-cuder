@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE } from "@/const/names";
+import { BUSINESS_NAME, CONTACT_ADDRESS } from "@/const/names";
 
 const year = new Date().getFullYear();
 ---
@@ -8,10 +8,26 @@ const year = new Date().getFullYear();
   <div
     class="mx-auto flex min-h-16 md:min-h-18 max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3"
   >
-    <small class="text-sm">{SITE_TITLE} s.p. © {year}</small>
-    <a class="py-2 text-sm underline underline-offset-4" href="/privacy/">
-      Politika zasebnosti
-    </a>
+    <small class="text-sm">
+      {BUSINESS_NAME} © {year}<br />
+      {CONTACT_ADDRESS}<br />
+      Matična št. 7572794000 · Davčna št. 76510409
+    </small>
+    <div class="flex flex-wrap gap-x-4 text-sm">
+      <a class="py-2 underline underline-offset-4" href="/privacy/">
+        Politika zasebnosti
+      </a>
+      <button
+        class="cursor-pointer py-2 underline underline-offset-4"
+        type="button"
+        aria-controls="analytics-consent"
+        aria-expanded="false"
+        data-analytics-settings
+        hidden
+      >
+        Nastavitve statistike
+      </button>
+    </div>
   </div>
   <slot />
 </footer>

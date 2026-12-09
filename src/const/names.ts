@@ -1,4 +1,6 @@
 export const SITE_TITLE = "Senčila Cuder";
+export const BUSINESS_NAME =
+  "SENČILA CUDER, servis in montaža senčil, Andrej Cuder s.p.";
 export const SITE_DESCRIPTION =
   "Servis, izdelava in montaža komarnikov, žaluzij, rolojev in rolet. Servis in montaža lamelnih zaves.";
 

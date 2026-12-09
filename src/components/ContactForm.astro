@@ -182,12 +182,18 @@ const stepCount = questions.length + 1;
         Nazaj
       </button>
       <button
-        class="min-h-12 cursor-pointer bg-brand px-4 font-bold text-white focus-visible:outline-ink! disabled:opacity-60"
+        class="min-h-12 cursor-pointer bg-brand px-4 font-bold text-white focus-visible:outline-ink! aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
         type="submit"
       >
         Naprej
       </button>
     </fieldset>
+    <p class="border-t border-ink/20 px-5 py-3 text-sm sm:px-7">
+      Podatke uporabimo za odgovor na povpraševanje.{" "}
+      <a class="underline underline-offset-4" href="/privacy/#povprasevanja"
+        >Več o zasebnosti</a
+      >.
+    </p>
   </form>
   <div data-contact-success hidden>
     <div class="flex items-center justify-between gap-4 px-5 py-2.5 text-xs font-bold sm:px-7">
@@ -232,7 +238,7 @@ const stepCount = questions.length + 1;
   const actions = form.querySelector<HTMLFieldSetElement>(
     "[data-contact-actions]",
   )!;
-  const back = actions.querySelector("[data-contact-back]")!;
+  const back = actions.querySelector<HTMLButtonElement>("[data-contact-back]")!;
   const submitButton = actions.querySelector("button[type=submit]")!;
   const error = form.querySelector<HTMLElement>("[data-contact-error]")!;
   const success = document.querySelector<HTMLElement>(
@@ -291,7 +297,7 @@ const stepCount = questions.length + 1;
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const field = activeField();
-    if (actions.disabled || !field) return;
+    if (form.hasAttribute("aria-busy") || !field) return;
     field.value = field.value.trim();
     if (!field.reportValidity()) return;
 
@@ -305,7 +311,8 @@ const stepCount = questions.length + 1;
       "message",
       `${selectedService()!.value}\n\n${values.get("message")}`,
     );
-    actions.disabled = field.readOnly = true;
+    back.disabled = field.readOnly = true;
+    submitButton.setAttribute("aria-disabled", "true");
     submitButton.textContent = "Pošiljanje …";
     error.hidden = true;
     form.setAttribute("aria-busy", "true");
@@ -321,7 +328,8 @@ const stepCount = questions.length + 1;
       error.hidden = false;
       return;
     } finally {
-      actions.disabled = field.readOnly = false;
+      back.disabled = field.readOnly = false;
+      submitButton.removeAttribute("aria-disabled");
       updateAction();
       form.removeAttribute("aria-busy");
     }
