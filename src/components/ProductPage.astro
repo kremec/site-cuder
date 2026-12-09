@@ -23,7 +23,7 @@ const photoCredits = product.variants.flatMap((variant) =>
 >
   <Header />
   <main id="main-content">
-    <section class="py-12 md:py-20">
+    <section class="px-5 py-12 md:px-12 md:py-20 xl:px-16">
       <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-20">
         <div>
           <a
@@ -34,7 +34,7 @@ const photoCredits = product.variants.flatMap((variant) =>
             <ArrowLeft class="size-5" />
             STORITVE
           </a>
-          <h1 class="font-display text-4xl uppercase sm:text-5xl xl:text-6xl">
+          <h1 class="font-display text-4xl/none font-black tracking-tight uppercase sm:text-5xl/none xl:text-6xl/none">
             {product.title}
           </h1>
           <p class="mt-6 max-w-xl leading-relaxed">{product.copy}</p>
@@ -64,10 +64,10 @@ const photoCredits = product.variants.flatMap((variant) =>
 
     {
       product.variants.length > 0 && (
-        <section class="mb-12 bg-orange py-16 text-charcoal md:mb-16 md:py-20">
+        <section class="mb-12 bg-orange px-5 py-16 text-charcoal md:mb-16 md:px-12 md:py-20 xl:px-16">
           <div class="mx-auto max-w-7xl">
             <header class="mb-10 grid lg:grid-cols-2 gap-6 lg:gap-20">
-              <h2 class="font-display text-4xl md:text-5xl">
+              <h2 class="font-display text-4xl/none font-black tracking-tight md:text-5xl/none">
                 {product.variantsTitle}
               </h2>
               <p class="max-w-xl leading-relaxed">{product.variantsIntro}</p>
@@ -75,7 +75,7 @@ const photoCredits = product.variants.flatMap((variant) =>
             <div class="grid gap-5 sm:grid-cols-2">
               {
                 product.variants.map((variant) => (
-                  <figure class="variant-card relative flex min-h-72 flex-col justify-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
+                  <figure class="relative grid min-h-72 content-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
                     <Picture
                       class="absolute inset-0 size-full object-cover saturate-90"
                       src={variant.image}
@@ -87,11 +87,12 @@ const photoCredits = product.variants.flatMap((variant) =>
                       quality={60}
                       loading="lazy"
                     />
-                    <figcaption class="relative z-10 max-w-prose text-white">
-                      <h3 class="text-2xl font-black leading-tight uppercase">
+                    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(transparent,#0006,rgb(0_0_0/95%))]" />
+                    <figcaption class="relative max-w-prose text-white">
+                      <h3 class="text-2xl/tight font-black uppercase">
                         {variant.name}
                       </h3>
-                      <p class="mt-2 text-sm leading-relaxed sm:text-base">
+                      <p class="mt-2 text-sm/relaxed sm:text-base/relaxed">
                         {variant.copy}
                       </p>
                     </figcaption>
@@ -104,9 +105,9 @@ const photoCredits = product.variants.flatMap((variant) =>
       )
     }
 
-    <section class="pb-16 md:pb-20">
+    <section class="px-5 pb-16 md:px-12 md:pb-20 xl:px-16">
       <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
-        <h2 class="font-display text-4xl md:text-5xl">
+        <h2 class="font-display text-4xl/none font-black tracking-tight md:text-5xl/none">
           POGOSTA<br />VPRAŠANJA.
         </h2>
         <div class="border-t border-ink/30">
@@ -159,40 +160,6 @@ const photoCredits = product.variants.flatMap((variant) =>
     }
   </Footer>
 </Page>
-
-<style>
-  main > section {
-    padding-inline: 1.25rem;
-  }
-
-  h1,
-  h2 {
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.025em;
-  }
-
-  .variant-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(transparent, rgb(0 0 0 / 40%), rgb(0 0 0 / 95%));
-  }
-
-  @media (width >= 48rem) {
-    main > section {
-      padding-inline: 3rem;
-    }
-  }
-
-  @media (width >= 80rem) {
-    main > section {
-      padding-inline: 4rem;
-    }
-  }
-</style>
 
 <script>
   function openLinkedFaq() {
