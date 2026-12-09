@@ -1,10 +1,5 @@
 ---
-import {
-  MapPin,
-  MessageCircleQuestionMark,
-  Phone,
-  UserRound,
-} from "@lucide/astro";
+import { ArrowLeft, ArrowRight, Check } from "@lucide/astro";
 import {
   CONTACT_ADDRESS,
   CONTACT_EMAIL,
@@ -12,6 +7,50 @@ import {
   CONTACT_PHONE,
   CONTACT_PHONE_LINK,
 } from "@/const/names";
+
+const services = [
+  "Servis ali popravilo senčila",
+  "Montaža novega senčila",
+  "Nekaj drugega",
+];
+const questions = [
+  {
+    name: "message",
+    title: "Nam lahko poveste več?",
+    hint: "Na kratko opišite težavo ali povejte, kakšno senčilo iščete.",
+    placeholder: "Npr. zunanja žaluzija se ne dvigne več.",
+    maxlength:
+      4000 - Math.max(...services.map((service) => service.length)) - 2,
+    required: true,
+  },
+  {
+    name: "location",
+    title: "Kje potrebujete storitev?",
+    hint: "Kraj nam pomaga načrtovati ogled. Ta korak lahko preskočite.",
+    placeholder: "Npr. Ljubljana",
+    maxlength: 200,
+  },
+  {
+    name: "name",
+    title: "Kako vam je ime?",
+    hint: "Vpišite ime in priimek, da vas lahko naslovimo.",
+    placeholder: "Ime in priimek",
+    autocomplete: "name",
+    maxlength: 100,
+    required: true,
+  },
+  {
+    name: "contact",
+    title: "Kako vas lahko dosežemo?",
+    hint: "Vpišite telefonsko številko ali e-poštni naslov, da vam lahko odgovorimo.",
+    placeholder: "Telefon ali e-pošta",
+    maxlength: 200,
+    required: true,
+  },
+];
+const stepCount = questions.length + 1;
+const answerClass =
+  "block w-full border border-ink/40 bg-white/45 px-4 py-3 text-base placeholder:text-ink/60 focus:border-ink";
 ---
 
 <section class="px-5 md:px-12 xl:px-16 py-20 md:py-24" id="kontakt">
@@ -60,123 +99,276 @@ import {
       </dl>
     </div>
 
-    <form
-      class="border-ink grid border-t border-l"
-      aria-label="Kontaktni obrazec"
-      action="/api/contact"
-      method="post"
-      data-contact-form
-    >
-      <label
-        class="border-ink flex items-center gap-4 border-r border-b p-5 focus-within:bg-white/25"
+    <div class="grid min-w-0 self-start border border-ink bg-white/25">
+      <form
+        class="col-start-1 row-start-1 inert:invisible"
+        aria-label="Kontaktni obrazec"
+        action="/api/contact"
+        method="post"
+        novalidate
+        data-contact-form
       >
-        <UserRound class="size-5 shrink-0" />
-        <span class="sr-only">Ime in priimek</span>
-        <input
-          type="text"
-          class="placeholder:text-ink/65 min-w-0 flex-1 text-sm font-bold focus:outline-none!"
-          name="name"
-          autocomplete="name"
-          placeholder="IME IN PRIIMEK"
-          maxlength="100"
-          required
-        />
-      </label>
-      <label
-        class="border-ink flex items-center gap-4 border-r border-b p-5 focus-within:bg-white/25"
+        <div class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
+          <p class="text-sm font-bold tracking-wider">POVPRAŠEVANJE</p>
+          <p class="text-sm font-bold tabular-nums" aria-live="polite">
+            Korak <span data-contact-count>1 od {stepCount}</span>
+          </p>
+        </div>
+        <progress
+          class="block h-1 w-full appearance-none bg-ink/10 [&::-moz-progress-bar]:bg-orange [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-orange"
+          value="1"
+          max={stepCount}
+          aria-label="Napredek povpraševanja"></progress>
+
+        <div class="grid px-5 py-6 sm:px-7">
+          <fieldset
+            class="min-w-0"
+            aria-describedby="contact-service-hint"
+            data-contact-step
+          >
+            <legend
+              class="font-display text-2xl font-black leading-tight sm:text-3xl"
+            >
+              Pri čem vam lahko pomagamo?
+            </legend>
+            <p class="mt-2 mb-4 text-ink/80" id="contact-service-hint">
+              Izberite, kaj vas zanima.
+            </p>
+            <div class="grid gap-2">
+              {
+                services.map((service) => (
+                  <label class="flex min-h-12 cursor-pointer items-center gap-3 border border-ink/35 bg-white/45 px-4 py-2 font-bold hover:border-ink has-checked:border-brand has-checked:bg-brand/10">
+                    <input
+                      class="size-4 shrink-0 accent-brand"
+                      type="radio"
+                      name="service"
+                      value={service}
+                      required
+                    />
+                    {service}
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          {
+            questions.map(
+              ({
+                name,
+                title,
+                hint,
+                placeholder,
+                maxlength,
+                required,
+                autocomplete,
+              }) => (
+                <div data-contact-step inert>
+                  <label
+                    class="block font-display text-2xl font-black leading-tight sm:text-3xl"
+                    for={`contact-${name}`}
+                  >
+                    {title}
+                  </label>
+                  <p class="mt-2 mb-4 text-ink/80" id={`contact-${name}-hint`}>
+                    {hint}
+                  </p>
+                  {name === "message" ? (
+                    <textarea
+                      class={answerClass}
+                      id={`contact-${name}`}
+                      aria-describedby={`contact-${name}-hint`}
+                      name={name}
+                      placeholder={placeholder}
+                      maxlength={maxlength}
+                      rows="4"
+                      required={required}
+                    />
+                  ) : (
+                    <input
+                      class={answerClass}
+                      id={`contact-${name}`}
+                      aria-describedby={`contact-${name}-hint`}
+                      name={name}
+                      type="text"
+                      autocomplete={autocomplete}
+                      enterkeyhint={name === "contact" ? "send" : "next"}
+                      placeholder={placeholder}
+                      maxlength={maxlength}
+                      required={required}
+                    />
+                  )}
+                </div>
+              ),
+            )
+          }
+        </div>
+
+        <p
+          class="font-bold not-empty:px-5 not-empty:pb-3 sm:not-empty:px-7"
+          role="alert"
+          data-contact-error
+        >
+        </p>
+        <div
+          class="flex justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
+        >
+          <button
+            class="mr-auto min-h-12 cursor-pointer px-2 font-bold hover:underline disabled:opacity-60"
+            type="button"
+            data-contact-back
+            hidden
+          >
+            <ArrowLeft class="mr-1 inline size-4" aria-hidden="true" />
+            Nazaj
+          </button>
+          <button
+            class="flex min-h-12 cursor-pointer items-center justify-center gap-2 bg-brand px-4 font-bold text-white hover:bg-ink focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60 sm:px-6"
+            type="submit"
+            disabled
+          >
+            <span data-contact-action>Naprej</span>
+            <ArrowRight class="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      </form>
+      <div
+        class="col-start-1 row-start-1 content-center px-5 py-8 inert:invisible sm:px-7"
+        data-contact-success
+        inert
       >
-        <Phone class="size-5 shrink-0" />
-        <span class="sr-only">Telefon ali e-pošta</span>
-        <input
-          type="text"
-          class="placeholder:text-ink/65 min-w-0 flex-1 text-sm font-bold focus:outline-none!"
-          name="contact"
-          autocomplete="on"
-          placeholder="TELEFON ALI E-POŠTA"
-          maxlength="200"
-          required
-        />
-      </label>
-      <label
-        class="border-ink flex items-center gap-4 border-r border-b p-5 focus-within:bg-white/25"
-      >
-        <MapPin class="size-5 shrink-0" />
-        <span class="sr-only">Lokacija objekta</span>
-        <input
-          type="text"
-          class="placeholder:text-ink/65 min-w-0 flex-1 text-sm font-bold focus:outline-none!"
-          name="location"
-          placeholder="LOKACIJA OBJEKTA"
-          maxlength="200"
-        />
-      </label>
-      <label
-        class="border-ink flex items-start gap-4 border-r border-b p-5 focus-within:bg-white/25"
-      >
-        <MessageCircleQuestionMark class="size-5 shrink-0" />
-        <span class="sr-only">Kaj potrebujete?</span>
-        <textarea
-          class="placeholder:text-ink/65 min-h-28 min-w-0 flex-1 text-sm font-bold focus:outline-none!"
-          name="message"
-          placeholder="OPIŠITE TEŽAVO ALI ŽELENO SENČILO"
-          maxlength="4000"
-          required></textarea>
-      </label>
-      <button
-        class="min-h-16 cursor-pointer bg-orange text-xl xl:text-2xl font-black text-white focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60"
-        type="submit"
-        disabled
-      >
-        POŠLJI POVPRAŠEVANJE
-      </button>
-    </form>
+        <div
+          class="mb-5 grid size-12 place-items-center bg-brand/10 text-brand"
+        >
+          <Check class="size-6" aria-hidden="true" />
+        </div>
+        <h3 class="font-display text-3xl font-black" tabindex="-1">
+          Povpraševanje prejeto
+        </h3>
+        <p class="mt-2 max-w-sm leading-relaxed">
+          Hvala za sporočilo. Odgovorili vam bomo po telefonu ali e-pošti.
+        </p>
+        <button
+          class="mt-4 min-h-12 cursor-pointer font-bold underline underline-offset-4"
+          type="button"
+        >
+          Novo povpraševanje
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
-<script>
-  import { showToast } from "./toast";
+<style>
+  /* Stack the questions so the buttons stay in place as the copy wraps. */
+  [data-contact-step] {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
 
+  [data-contact-step][inert] {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-contact-step]:not([inert]),
+    [data-contact-success]:not([inert]) {
+      animation: contact-reveal 160ms ease-out;
+    }
+
+    @keyframes contact-reveal {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
   declare const posthog: { capture: (event: string) => void };
 
   const form = document.querySelector<HTMLFormElement>("[data-contact-form]")!;
+  const steps = [...form.querySelectorAll<HTMLElement>("[data-contact-step]")];
+  const progress = form.querySelector("progress")!;
+  const count = form.querySelector("[data-contact-count]")!;
+  const back = form.querySelector<HTMLButtonElement>("[data-contact-back]")!;
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  const action = button.querySelector("[data-contact-action]")!;
+  const error = form.querySelector("[data-contact-error]")!;
+  const success = document.querySelector<HTMLElement>(
+    "[data-contact-success]",
+  )!;
+  let step = 0;
+
+  function showStep(index: number) {
+    steps[step].inert = true;
+    step = index;
+    const panel = steps[step];
+    panel.inert = false;
+    progress.value = step + 1;
+    count.textContent = `${step + 1} od ${steps.length}`;
+    back.hidden = step === 0;
+    action.textContent =
+      step === steps.length - 1 ? "Pošlji povpraševanje" : "Naprej";
+    error.textContent = "";
+    (panel.querySelector<HTMLElement>("input:checked") ??
+      panel.querySelector<HTMLElement>("input, textarea"))!.focus();
+  }
+
   button.disabled = false;
+  back.addEventListener("click", () => showStep(step - 1));
+  success.querySelector("button")!.addEventListener("click", () => {
+    success.inert = true;
+    form.inert = false;
+    showStep(0);
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (button.disabled) return;
 
-    button.disabled = true;
-    button.textContent = "POŠILJANJE ...";
+    const field = steps[step].querySelector<
+      HTMLInputElement | HTMLTextAreaElement
+    >("input, textarea")!;
+    if (field.type !== "radio") field.value = field.value.trim();
+    if (!field.reportValidity()) return;
+
+    if (step < steps.length - 1) {
+      showStep(step + 1);
+      return;
+    }
+
+    const { service, message, ...details } = Object.fromEntries(
+      new FormData(form),
+    );
+    button.disabled = back.disabled = field.readOnly = true;
+    action.textContent = "Pošiljanje …";
+    error.textContent = "";
     form.setAttribute("aria-busy", "true");
 
     try {
       const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({
+          ...details,
+          message: `${service}\n\n${message}`,
+        }),
       });
       if (response.status !== 202) throw new Error("Send failed");
-
-      form.reset();
-      showToast({
-        variant: "success",
-        title: "Povpraševanje prejeto",
-        description: "Hvala za vaše sporočilo.",
-      });
     } catch {
-      showToast({
-        variant: "error",
-        title: "Pošiljanje ni uspelo",
-        description: "Poskusite znova ali nas pokličite.",
-      });
+      error.textContent =
+        "Pošiljanje ni uspelo. Poskusite znova ali nas pokličite.";
       return;
     } finally {
-      button.disabled = false;
-      button.textContent = "POŠLJI POVPRAŠEVANJE";
+      button.disabled = back.disabled = field.readOnly = false;
+      action.textContent = "Pošlji povpraševanje";
       form.removeAttribute("aria-busy");
     }
 
+    form.reset();
+    form.inert = true;
+    success.inert = false;
+    success.querySelector("h3")!.focus();
     if (typeof posthog !== "undefined") posthog.capture("inquiry_submitted");
   });
 </script>
