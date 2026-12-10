@@ -1,3 +1,7 @@
+---
+import PostHog from "@/util/PostHog.astro";
+---
+
 <section
   id="analytics-consent"
   aria-labelledby="analytics-consent-title"
@@ -36,18 +40,16 @@
   </div>
 </section>
 
-<script>
-  import setup from "@/util/PostHog.astro?raw";
+<PostHog />
 
+<script>
   const key = "analytics-consent";
   const panel = document.querySelector<HTMLElement>("#analytics-consent")!;
   const settings = document.querySelector<HTMLButtonElement>(
     "[data-analytics-settings]",
   )!;
   const error = panel.querySelector<HTMLElement>("[data-analytics-error]")!;
-  declare const posthog: {
-    _i: [token: string, config: Record<string, unknown>][];
-  };
+  declare const startPostHog: (consentConfig: Record<string, unknown>) => void;
 
   let openedFromSettings = false;
   let analyticsStarted = false;
@@ -102,13 +104,7 @@
     if (analyticsStarted) return;
     analyticsStarted = true;
 
-    const script = document.createElement("script");
-    script.textContent = setup.match(/<script>([\s\S]*?)<\/script>/)![1];
-    document.head.append(script);
-
-    // The setup queues init synchronously. Add the consent checks before the
-    // SDK loads so they also cover withdrawal while it is downloading.
-    Object.assign(posthog._i[0][1], {
+    startPostHog({
       before_send: (event: unknown) => (readChoice() === "allow" ? event : null),
       // Check consent at dispatch too: queued events and retries skip before_send.
       disable_beacon: true,
