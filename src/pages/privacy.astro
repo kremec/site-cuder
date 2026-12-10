@@ -31,11 +31,17 @@ import Page from "@/layouts/Page.astro";
         </h1>
       </header>
 
-      <p>
-        Upravljavec je <strong>{BUSINESS_NAME}</strong>,{" "}
-        {CONTACT_ADDRESS}, Slovenija. Kontakt za varstvo podatkov:{" "}
-        <a href={CONTACT_EMAIL_LINK}>{CONTACT_EMAIL}</a>.
-      </p>
+      <section class="space-y-4" aria-labelledby="podjetje">
+        <h2 id="podjetje" class="font-display text-2xl font-black">
+          Podatki o podjetju
+        </h2>
+        <p>
+          Upravljavec: <strong>{BUSINESS_NAME}</strong><br />
+          {CONTACT_ADDRESS}, Slovenija<br />
+          Matična št. 7572794000 · Davčna št. 76510409<br />
+          <a href={CONTACT_EMAIL_LINK}>{CONTACT_EMAIL}</a>
+        </p>
+      </section>
 
       <section class="space-y-4" aria-labelledby="povprasevanja">
         <h2 id="povprasevanja" class="font-display text-2xl font-black">
@@ -56,17 +62,16 @@ import Page from "@/layouts/Page.astro";
           Spletna statistika
         </h2>
         <p>
-          Če to dovolite, PostHog beleži oglede, klike, dogodke oddaje obrazca
-          ter podatke o brskalniku in napravi za izboljševanje strani. Za dnevno
-          štetje obiskovalcev uporabi naslov IP in podatke o brskalniku. Podlaga
-          je vaša privolitev. Dogodke hranimo eno leto. PostHog ne uporablja
-          analitičnih piškotkov, ne ustvarja profilov obiskovalcev in ne snema sej.
+          Z vašo privolitvijo merimo oglede, klike in oddaje obrazca ter beležimo
+          podatke o brskalniku in napravi, da izboljšamo stran. Naslov IP in
+          podatke o brskalniku uporabimo za dnevno štetje obiskovalcev. Dogodke
+          hranimo eno leto. Statistika je brez analitičnih piškotkov, profilov
+          obiskovalcev in snemanja sej.
         </p>
         <p>
-          Brskalnik shrani vašo izbiro za naslednje obiske. Privolitev lahko
-          kadar koli prekličete v razdelku »Nastavitve statistike« na dnu
-          strani. Preklic ne vpliva na obdelavo pred preklicem ali na uporabo
-          kontaktnega obrazca.
+          Brskalnik si zapomni vašo izbiro. Privolitev lahko kadar koli
+          prekličete v nastavitvah statistike na dnu strani. Preklic velja za
+          naprej.
         </p>
       </section>
 

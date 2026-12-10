@@ -168,32 +168,34 @@ const stepCount = questions.length + 1;
         <a class="underline" href={CONTACT_PHONE_LINK}>pokličite</a>.
       </p>
     </div>
-    <fieldset
-      class="flex min-w-0 justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
-      data-contact-actions
-      hidden
-    >
-      <button
-        class="mr-auto min-h-12 cursor-pointer px-2 font-bold disabled:opacity-60"
-        type="button"
-        data-contact-back
+    <div class="space-y-2 border-t border-ink/20 px-5 py-3 sm:px-7">
+      <fieldset
+        class="flex min-w-0 justify-end gap-3"
+        data-contact-actions
+        hidden
       >
-        <ArrowLeft class="mr-1 inline size-4" aria-hidden="true" />
-        Nazaj
-      </button>
-      <button
-        class="min-h-12 cursor-pointer bg-brand px-4 font-bold text-white focus-visible:outline-ink! aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
-        type="submit"
-      >
-        Naprej
-      </button>
-    </fieldset>
-    <p class="border-t border-ink/20 px-5 py-3 text-sm sm:px-7">
-      Podatke uporabimo za odgovor na povpraševanje.{" "}
-      <a class="underline underline-offset-4" href="/privacy/#povprasevanja"
-        >Več o zasebnosti</a
-      >.
-    </p>
+        <button
+          class="mr-auto min-h-12 cursor-pointer px-2 font-bold disabled:opacity-60"
+          type="button"
+          data-contact-back
+        >
+          <ArrowLeft class="mr-1 inline size-4" aria-hidden="true" />
+          Nazaj
+        </button>
+        <button
+          class="min-h-12 cursor-pointer bg-brand px-4 font-bold text-white focus-visible:outline-ink! aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
+          type="submit"
+        >
+          Naprej
+        </button>
+      </fieldset>
+      <p class="text-xs text-ink/80">
+        Podatke uporabimo za odgovor.{" "}
+        <a class="underline underline-offset-4" href="/privacy/#povprasevanja"
+          >Zasebnost</a
+        >
+      </p>
+    </div>
   </form>
   <div data-contact-success hidden>
     <div class="flex items-center justify-between gap-4 px-5 py-2.5 text-xs font-bold sm:px-7">
