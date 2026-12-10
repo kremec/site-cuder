@@ -9,7 +9,6 @@ import {
   SITE_TITLE,
 } from "@/const/names";
 import "@/styles/global.css";
-import PostHog from "@/util/PostHog.astro";
 
 interface Props {
   title: string;
@@ -95,14 +94,7 @@ const business = {
       class="fixed top-4 left-4 z-100 -translate-y-24 bg-cream px-4 py-3 font-bold focus-visible:translate-y-0"
       href="#main-content">Preskoči na vsebino</a
     >
-    {
-      !noindex && (
-        <>
-          <AnalyticsConsent />
-          <PostHog />
-        </>
-      )
-    }
+    {!noindex && <AnalyticsConsent />}
     <slot />
   </body>
 </html>
