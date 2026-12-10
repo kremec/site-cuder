@@ -1,5 +1,6 @@
 ---
 import logo from "@/assets/images/logo.svg";
+import AnalyticsConsent from "@/components/AnalyticsConsent.astro";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_LINK,
@@ -94,7 +95,14 @@ const business = {
       class="fixed top-4 left-4 z-100 -translate-y-24 bg-cream px-4 py-3 font-bold focus-visible:translate-y-0"
       href="#main-content">Preskoči na vsebino</a
     >
-    {!noindex && <PostHog />}
+    {
+      !noindex && (
+        <>
+          <AnalyticsConsent />
+          <PostHog />
+        </>
+      )
+    }
     <slot />
   </body>
 </html>
