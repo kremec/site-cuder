@@ -1,0 +1,120 @@
+---
+import PostHog from "@/util/PostHog.astro";
+---
+
+<section
+  id="analytics-consent"
+  aria-labelledby="analytics-consent-title"
+  class="border-b border-ink/20 bg-white/40 px-5 py-2 md:px-12 xl:px-16"
+  tabindex="-1"
+  hidden
+>
+  <div
+    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2"
+  >
+    <div class="max-w-2xl text-sm">
+      <p>
+        <strong id="analytics-consent-title">Statistika uporabe strani</strong>{" "}
+        <a class="underline underline-offset-4" href="/privacy/#analitika"
+          >Več o statistiki</a
+        >
+      </p>
+      <p role="status" data-analytics-error></p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button
+        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
+        type="button"
+        data-analytics-choice="deny"
+      >
+        Zavrni
+      </button>
+      <button
+        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
+        type="button"
+        data-analytics-choice="allow"
+      >
+        Dovoli
+      </button>
+    </div>
+  </div>
+</section>
+
+<PostHog />
+
+<script>
+  const key = "analytics-consent";
+  const panel = document.querySelector<HTMLElement>("#analytics-consent")!;
+  const settings = document.querySelector<HTMLButtonElement>(
+    "[data-analytics-settings]",
+  )!;
+  const error = panel.querySelector<HTMLElement>("[data-analytics-error]")!;
+  declare const startPostHog: (consentConfig: Record<string, unknown>) => void;
+
+  let openedFromSettings = false;
+  let analyticsStarted = false;
+
+  function readChoice() {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function showPanel(show: boolean) {
+    panel.hidden = !show;
+    settings.setAttribute("aria-expanded", String(show));
+  }
+
+  const choice = readChoice();
+  settings.hidden = false;
+  showPanel(choice !== "allow" && choice !== "deny");
+  if (choice === "allow") startAnalytics();
+
+  settings.addEventListener("click", () => {
+    openedFromSettings = true;
+    error.textContent = "";
+    showPanel(true);
+    panel.focus();
+  });
+
+  for (const button of panel.querySelectorAll<HTMLButtonElement>(
+    "[data-analytics-choice]",
+  )) {
+    button.addEventListener("click", () => {
+      const next = button.dataset.analyticsChoice!;
+      try {
+        localStorage.setItem(key, next);
+      } catch {
+        error.textContent = "Izbire ni bilo mogoče shraniti v brskalnik.";
+        return;
+      }
+
+      showPanel(false);
+      if (openedFromSettings) settings.focus();
+      else
+        document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
+      openedFromSettings = false;
+      if (next === "allow") startAnalytics();
+    });
+  }
+
+  function startAnalytics() {
+    if (analyticsStarted) return;
+    analyticsStarted = true;
+
+    startPostHog({
+      before_send: (event: unknown) => (readChoice() === "allow" ? event : null),
+      // Check consent at dispatch too: queued events and retries skip before_send.
+      disable_beacon: true,
+      fetch_options: {
+        get signal() {
+          return readChoice() === "allow"
+            ? AbortSignal.timeout(60_000)
+            : AbortSignal.abort();
+        },
+      },
+    });
+  }
+</script>

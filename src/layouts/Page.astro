@@ -1,5 +1,6 @@
 ---
 import logo from "@/assets/images/logo.svg";
+import AnalyticsConsent from "@/components/AnalyticsConsent.astro";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_LINK,
@@ -8,7 +9,6 @@ import {
   SITE_TITLE,
 } from "@/const/names";
 import "@/styles/global.css";
-import PostHog from "@/util/PostHog.astro";
 
 interface Props {
   title: string;
@@ -87,15 +87,14 @@ const business = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
     <meta name="twitter:image:alt" content={title} />
-
-    <PostHog />
   </head>
 
   <body class="bg-cream text-ink font-sans">
     <a
-      class="fixed top-4 left-4 z-100 -translate-y-24 bg-cream px-4 py-3 font-bold transition-transform focus:translate-y-0 motion-reduce:transition-none"
+      class="fixed top-4 left-4 z-100 -translate-y-24 bg-cream px-4 py-3 font-bold focus-visible:translate-y-0"
       href="#main-content">Preskoči na vsebino</a
     >
+    {!noindex && <AnalyticsConsent />}
     <slot />
   </body>
 </html>
