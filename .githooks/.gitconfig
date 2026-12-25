@@ -1,0 +1,3 @@
+[hook "site-cuder-quality"]
+  event = pre-commit
+  command = test ! -f .githooks/pre-commit || sh .githooks/pre-commit

@@ -9,15 +9,13 @@ import PostHog from "@/util/PostHog.astro";
   tabindex="-1"
   hidden
 >
-  <div
-    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2"
-  >
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2">
     <div class="max-w-2xl text-sm">
       <p>
         <strong id="analytics-consent-title">Statistika uporabe strani</strong>{" "}
-        <a class="underline underline-offset-4" href="/privacy/#analitika"
-          >Več o statistiki</a
-        >
+        <a class="underline underline-offset-4" href="/privacy/#analitika">
+          Več o statistiki
+        </a>
       </p>
       <p role="status" data-analytics-error></p>
     </div>
@@ -105,7 +103,8 @@ import PostHog from "@/util/PostHog.astro";
     analyticsStarted = true;
 
     startPostHog({
-      before_send: (event: unknown) => (readChoice() === "allow" ? event : null),
+      before_send: (event: unknown) =>
+        readChoice() === "allow" ? event : null,
       // Check consent at dispatch too: queued events and retries skip before_send.
       disable_beacon: true,
       fetch_options: {

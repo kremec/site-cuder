@@ -15,3 +15,4 @@ Strani storitev opisujejo senčila in odgovarjajo na pogosta vprašanja o poprav
 ## Kontakt
 
 - [Kontakt in povpraševanje](https://sencila-cuder.com/#kontakt): Obrazec za povpraševanje, telefon +386 31 380 505 in e-pošta info@sencila-cuder.com. Na kratko opišite težavo ali želeno senčilo.
+- [Politika zasebnosti](https://sencila-cuder.com/privacy/): Podatki o podjetju, obdelava povpraševanj in nastavitve statistike.

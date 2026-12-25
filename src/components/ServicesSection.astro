@@ -1,16 +1,22 @@
 ---
-import { Picture } from "astro:assets";
 import { ArrowUpRight } from "@lucide/astro";
+import { Picture } from "astro:assets";
+
 import { products } from "@/const/products";
 ---
 
-<section class="bg-orange px-5 py-20 text-charcoal md:px-12 md:py-24 xl:px-16" id="zakaj">
+<section
+  class="bg-orange px-5 py-20 text-charcoal md:px-12 md:py-24 xl:px-16"
+  id="zakaj"
+>
   <div class="mx-auto max-w-7xl">
     <header class="mb-8 grid items-center gap-6 lg:mb-14 lg:grid-cols-2 lg:gap-20">
-      <h2
-        class="font-display text-3xl/none font-black tracking-tight sm:text-4xl/none"
-      >
-        POPRAVIMO.<br />IZDELAMO.<br />VGRADIMO.
+      <h2 class="font-display text-3xl/none font-black tracking-tight sm:text-4xl/none">
+        POPRAVIMO.
+        <br />
+        IZDELAMO.
+        <br />
+        VGRADIMO.
       </h2>
       <p class="max-w-2xl leading-relaxed">
         Senčila servisiramo, popravimo in nastavimo, dotrajane ali poškodovane
@@ -20,38 +26,41 @@ import { products } from "@/const/products";
     </header>
 
     <div class="grid auto-rows-[minmax(16rem,auto)] grid-cols-1 gap-3 sm:auto-rows-[minmax(18rem,auto)] sm:grid-cols-2 lg:grid-cols-6 lg:grid-rows-[minmax(20rem,auto)_minmax(18rem,auto)]">
-      {
-        products.map(({ slug, name, copy, image }, index) => (
-          <a
-            href={`/${slug}/`}
-            aria-labelledby={`service-${slug}`}
-            aria-describedby={`service-${slug}-copy`}
-            class="group relative grid content-end overflow-hidden bg-charcoal pt-12 sm:max-lg:last:col-span-2 lg:col-span-2 lg:nth-last-[-n+2]:col-span-3"
-          >
-            <Picture
-              class="absolute inset-0 size-full object-cover saturate-90 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-[:is(:hover,:focus-visible)]:scale-105"
-              src={image}
-              alt=""
-              loading="lazy"
-              widths={[256, 320, 480, 640, 960]}
-              sizes={`(min-width: 1024px) ${index < 3 ? "min(33vw, 420px)" : "min(50vw, 640px)"}, (min-width: 640px) ${index === products.length - 1 ? "100vw" : "50vw"}, 100vw`}
-              formats={["avif"]}
-              fallbackFormat="webp"
-              quality={45}
-            />
-            <ArrowUpRight
-              class="absolute top-3 right-3 size-9 bg-black/65 p-2 text-white group-[:is(:hover,:focus-visible)]:bg-white group-[:is(:hover,:focus-visible)]:text-inherit"
-              aria-hidden="true"
-            />
-            <div class="relative bg-[linear-gradient(transparent,rgb(0_0_0/75%)_3rem,black)] p-5 pt-12 text-white wrap-break-word sm:p-6 sm:pt-12">
-              <h3 id={`service-${slug}`} class="mb-2 text-xl/none font-black uppercase sm:text-2xl/none">
-                {name}
-              </h3>
-              <p id={`service-${slug}-copy`} class="max-w-[42ch] leading-snug">{copy}</p>
-            </div>
-          </a>
-        ))
-      }
+      {products.map(({ slug, name, copy, image }, index) => (
+        <a
+          href={`/${slug}/`}
+          aria-labelledby={`service-${slug}`}
+          aria-describedby={`service-${slug}-copy`}
+          class="group relative grid content-end overflow-hidden bg-charcoal pt-12 sm:max-lg:last:col-span-2 lg:col-span-2 lg:nth-last-[-n+2]:col-span-3"
+        >
+          <Picture
+            class="absolute inset-0 size-full object-cover saturate-90 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-[:is(:hover,:focus-visible)]:scale-105"
+            src={image}
+            alt=""
+            loading="lazy"
+            widths={[256, 320, 480, 640, 960]}
+            sizes={`(min-width: 1024px) ${index < 3 ? "min(33vw, 420px)" : "min(50vw, 640px)"}, (min-width: 640px) ${index === products.length - 1 ? "100vw" : "50vw"}, 100vw`}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            quality={45}
+          />
+          <ArrowUpRight
+            class="absolute top-3 right-3 size-9 bg-black/65 p-2 text-white group-[:is(:hover,:focus-visible)]:bg-white group-[:is(:hover,:focus-visible)]:text-inherit"
+            aria-hidden="true"
+          />
+          <div class="relative bg-[linear-gradient(transparent,rgb(0_0_0/75%)_3rem,black)] p-5 pt-12 text-white wrap-break-word sm:p-6 sm:pt-12">
+            <h3
+              id={`service-${slug}`}
+              class="mb-2 text-xl/none font-black uppercase sm:text-2xl/none"
+            >
+              {name}
+            </h3>
+            <p id={`service-${slug}-copy`} class="max-w-[42ch] leading-snug">
+              {copy}
+            </p>
+          </div>
+        </a>
+      ))}
     </div>
   </div>
 </section>

@@ -1,4 +1,20 @@
-# Astro Starter Kit: Minimal
+# Senčila Cuder
+
+## Development
+
+Use Bun and Node.js 22.23.4 or newer. Install the locked dependencies with
+`bun install --frozen-lockfile`.
+
+- `bun run dev` starts the local development server.
+- `bun run build` generates the static site in `dist/`.
+- `bun run preview` serves the last static build.
+
+Installing dependencies in a Git checkout registers a pre-commit hook.
+It checks formatting with Oxfmt, lints with Oxlint and runs Astro’s type checker.
+It also runs the Business Profile tests without contacting Google or PostHog.
+
+Development runs the local Cloudflare Worker with Wrangler. Static preview
+does not run the contact endpoint.
 
 ## Shareable previews
 
@@ -32,45 +48,3 @@ monthly people; button clicks do not prove calls, visits or sales.
 GitHub disables schedules in public repositories after 60 days without repository
 activity. Re-enable this workflow under Actions if that happens; a backfill can
 recover the missed period.
-
-```sh
-bun create astro@latest -- --template minimal
-```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command               | Action                                           |
-| :-------------------- | :----------------------------------------------- |
-| `bun install`         | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

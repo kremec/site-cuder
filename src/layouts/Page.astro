@@ -8,6 +8,7 @@ import {
   SITE_DESCRIPTION,
   SITE_TITLE,
 } from "@/const/names";
+
 import "@/styles/global.css";
 
 interface Props {
@@ -22,6 +23,7 @@ const canonicalURL = Astro.site
   : Astro.url;
 
 const socialImageURL = new URL("/social.png", canonicalURL);
+const socialImageAlt = `${SITE_TITLE} – servis in montaža senčil`;
 const business = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -30,6 +32,7 @@ const business = {
   description: SITE_DESCRIPTION,
   url: new URL("/", canonicalURL).href,
   logo: new URL(logo.src, canonicalURL).href,
+  image: socialImageURL.href,
   telephone: CONTACT_PHONE_LINK.slice(4),
   email: CONTACT_EMAIL,
   address: {
@@ -58,42 +61,45 @@ const business = {
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    {
-      !noindex && (
-        <script type="application/ld+json" set:html={JSON.stringify(business)} />
-      )
-    }
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(business).replace(/</g, "\\u003c")}
+      />
+    )}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:locale" content="sl_SI" />
-    <meta property="og:url" content={canonicalURL} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:alt" content={socialImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
-    <meta name="twitter:image:alt" content={title} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
   </head>
 
   <body class="bg-cream text-ink font-sans">
     <a
       class="fixed top-4 left-4 z-100 -translate-y-24 bg-cream px-4 py-3 font-bold focus-visible:translate-y-0"
-      href="#main-content">Preskoči na vsebino</a
+      href="#main-content"
     >
+      Preskoči na vsebino
+    </a>
     {!noindex && <AnalyticsConsent />}
     <slot />
   </body>

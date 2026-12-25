@@ -1,6 +1,7 @@
 ---
-import { Picture } from "astro:assets";
 import { ArrowLeft, ArrowUpRight, ChevronDown } from "@lucide/astro";
+import { Picture } from "astro:assets";
+
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import { SITE_TITLE } from "@/const/names";
@@ -62,102 +63,91 @@ const photoCredits = product.variants.flatMap((variant) =>
       </div>
     </section>
 
-    {
-      product.variants.length > 0 && (
-        <section class="mb-12 bg-orange px-5 py-16 text-charcoal md:mb-16 md:px-12 md:py-20 xl:px-16">
-          <div class="mx-auto max-w-7xl">
-            <header class="mb-10 grid lg:grid-cols-2 gap-6 lg:gap-20">
-              <h2 class="font-display text-4xl/none font-black tracking-tight md:text-5xl/none">
-                {product.variantsTitle}
-              </h2>
-              <p class="max-w-xl leading-relaxed">{product.variantsIntro}</p>
-            </header>
-            <div class="grid gap-5 sm:grid-cols-2">
-              {
-                product.variants.map((variant) => (
-                  <figure class="relative grid min-h-72 content-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
-                    <Picture
-                      class="absolute inset-0 size-full object-cover saturate-90"
-                      src={variant.image}
-                      alt={variant.alt}
-                      widths={[320, 480, 640, 960]}
-                      sizes="(min-width: 640px) 50vw, 100vw"
-                      formats={["avif"]}
-                      fallbackFormat="webp"
-                      quality={60}
-                      loading="lazy"
-                    />
-                    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(transparent,#0006,rgb(0_0_0/95%))]" />
-                    <figcaption class="relative max-w-prose text-white">
-                      <h3 class="text-2xl/tight font-black uppercase">
-                        {variant.name}
-                      </h3>
-                      <p class="mt-2 text-sm/relaxed sm:text-base/relaxed">
-                        {variant.copy}
-                      </p>
-                    </figcaption>
-                  </figure>
-                ))
-              }
-            </div>
+    {product.variants.length > 0 && (
+      <section class="mb-12 bg-orange px-5 py-16 text-charcoal md:mb-16 md:px-12 md:py-20 xl:px-16">
+        <div class="mx-auto max-w-7xl">
+          <header class="mb-10 grid lg:grid-cols-2 gap-6 lg:gap-20">
+            <h2 class="font-display text-4xl/none font-black tracking-tight md:text-5xl/none">
+              {product.variantsTitle}
+            </h2>
+            <p class="max-w-xl leading-relaxed">{product.variantsIntro}</p>
+          </header>
+          <div class="grid gap-5 sm:grid-cols-2">
+            {product.variants.map((variant) => (
+              <figure class="relative grid min-h-72 content-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
+                <Picture
+                  class="absolute inset-0 size-full object-cover saturate-90"
+                  src={variant.image}
+                  alt={variant.alt}
+                  widths={[320, 480, 640, 960]}
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  formats={["avif"]}
+                  fallbackFormat="webp"
+                  quality={60}
+                  loading="lazy"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(transparent,#0006,rgb(0_0_0/95%))]" />
+                <figcaption class="relative max-w-prose text-white">
+                  <h3 class="text-2xl/tight font-black uppercase">
+                    {variant.name}
+                  </h3>
+                  <p class="mt-2 text-sm/relaxed sm:text-base/relaxed">
+                    {variant.copy}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        </section>
-      )
-    }
+        </div>
+      </section>
+    )}
 
     <section class="px-5 pb-16 md:px-12 md:pb-20 xl:px-16">
       <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
         <h2 class="font-display text-4xl/none font-black tracking-tight md:text-5xl/none">
-          POGOSTA<br />VPRAŠANJA.
+          POGOSTA
+          <br />
+          VPRAŠANJA.
         </h2>
         <div class="border-t border-ink/30">
-          {
-            product.faqs.map(({ id, question, answer }, index) => (
-              <details
-                class="group border-b border-ink/30"
-                id={id}
-                name="faq"
-                open={index === 0}
-              >
-                <summary class="flex cursor-pointer list-none items-center gap-5 py-5 focus-visible:-outline-offset-4">
-                  <h3 class="flex-1 font-bold">{question}</h3>
-                  <ChevronDown class="size-5 shrink-0 group-open:rotate-180 motion-safe:transition-transform" />
-                </summary>
-                <p class="pb-6 leading-relaxed">{answer}</p>
-              </details>
-            ))
-          }
+          {product.faqs.map(({ id, question, answer }, index) => (
+            <details
+              class="group border-b border-ink/30"
+              id={id}
+              name="faq"
+              open={index === 0}
+            >
+              <summary class="flex cursor-pointer list-none items-center gap-5 py-5 focus-visible:-outline-offset-4">
+                <h3 class="flex-1 font-bold">{question}</h3>
+                <ChevronDown class="size-5 shrink-0 group-open:rotate-180 motion-safe:transition-transform" />
+              </summary>
+              <p class="pb-6 leading-relaxed">{answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
   </main>
   <Footer>
-    {
-      photoCredits.length > 0 && (
-        <details class="mx-auto max-w-7xl pb-5 text-xs leading-relaxed text-ink/70">
-          <summary class="w-fit cursor-pointer py-2">
-            Avtorji fotografij
-          </summary>
-          <ul class="mt-2 space-y-2">
-            {photoCredits.map((credit) => (
-              <li>
-                <a class="underline underline-offset-2" href={credit.href}>
-                  {credit.title}, {credit.author}
-                </a>
-                ,{" "}
-                <a
-                  class="underline underline-offset-2"
-                  href={credit.licenseHref}
-                >
-                  {credit.license}
-                </a>
-                . {credit.changes}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )
-    }
+    {photoCredits.length > 0 && (
+      <details class="mx-auto max-w-7xl pb-5 text-xs leading-relaxed text-ink/70">
+        <summary class="w-fit cursor-pointer py-2">Avtorji fotografij</summary>
+        <ul class="mt-2 space-y-2">
+          {photoCredits.map((credit) => (
+            <li>
+              <a class="underline underline-offset-2" href={credit.href}>
+                {credit.title}, {credit.author}
+              </a>
+              ,{" "}
+              <a class="underline underline-offset-2" href={credit.licenseHref}>
+                {credit.license}
+              </a>
+              . {credit.changes}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
   </Footer>
 </Page>
 
