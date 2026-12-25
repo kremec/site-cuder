@@ -12,7 +12,10 @@ import {
 import Page from "@/layouts/Page.astro";
 ---
 
-<Page title={`Politika zasebnosti | ${SITE_TITLE}`}>
+<Page
+  title={`Politika zasebnosti | ${SITE_TITLE}`}
+  description="Kako Senčila Cuder obdeluje povpraševanja, meri uporabo spletne strani in omogoča spremembo izbire glede spletne statistike."
+>
   <Header />
   <main id="main-content" class="px-5 py-12 md:px-12 md:py-20 xl:px-16">
     <article class="mx-auto max-w-3xl space-y-10 leading-relaxed">
@@ -24,9 +27,7 @@ import Page from "@/layouts/Page.astro";
           <ArrowLeft class="size-5" />
           NAZAJ DOMOV
         </a>
-        <h1
-          class="font-display text-4xl sm:text-5xl xl:text-6xl font-black leading-none tracking-tight uppercase"
-        >
+        <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-black leading-none tracking-tight uppercase">
           POLITIKA ZASEBNOSTI
         </h1>
       </header>
@@ -36,10 +37,14 @@ import Page from "@/layouts/Page.astro";
           Podatki o podjetju
         </h2>
         <p>
-          Upravljavec: <strong>{BUSINESS_NAME}</strong><br />
-          {CONTACT_ADDRESS}, Slovenija<br />
-          Matična št. 7572794000<br />
-          Davčna št. 76510409<br />
+          Upravljavec: <strong>{BUSINESS_NAME}</strong>
+          <br />
+          {CONTACT_ADDRESS}, Slovenija
+          <br />
+          Matična št. 7572794000
+          <br />
+          Davčna št. 76510409
+          <br />
           <a href={CONTACT_EMAIL_LINK}>{CONTACT_EMAIL}</a>
         </p>
       </section>
@@ -63,10 +68,11 @@ import Page from "@/layouts/Page.astro";
           Spletna statistika
         </h2>
         <p>
-          Z vašo privolitvijo beležimo oglede strani, klike, oddaje povpraševanj,
-          vir obiska ter podatke o napravi in brskalniku. Merimo tudi delovanje
-          strani ter beležimo premike kazalca in pomikanje po strani. Naslov IP
-          in podatke o brskalniku uporabimo za dnevno štetje obiskovalcev.
+          Z vašo privolitvijo beležimo oglede strani, klike, oddaje
+          povpraševanj, vir obiska ter podatke o napravi in brskalniku. Merimo
+          tudi delovanje strani ter beležimo premike kazalca in pomikanje po
+          strani. Naslov IP in podatke o brskalniku uporabimo za dnevno štetje
+          obiskovalcev.
         </p>
         <p>
           Rok hrambe statističnih dogodkov je eno leto, podatkov za toplotne
@@ -75,7 +81,8 @@ import Page from "@/layouts/Page.astro";
         </p>
         <p>
           Izbiro shrani brskalnik. Privolitev lahko kadar koli prekličete v
-          razdelku »Nastavitve statistike« na dnu strani. Preklic velja za naprej.
+          razdelku »Nastavitve statistike« na dnu strani. Preklic velja za
+          naprej.
         </p>
       </section>
 
@@ -103,9 +110,9 @@ import Page from "@/layouts/Page.astro";
           Cloudflare obdeluje naslov IP za gostovanje in varnost strani
           (zakoniti interes) ter posreduje povpraševanja, Gmail hrani e-pošto,
           PostHog pa statistiko in poročila. Nam dostopni varnostni zapisi
-          Cloudflare se hranijo največ 31 dni. Pri prenosih zunaj EGP se ponudniki
-          opirajo na okvir EU–ZDA za varstvo podatkov ali standardne pogodbene
-          klavzule. Kopijo jamstev dobite na zahtevo.
+          Cloudflare se hranijo največ 31 dni. Pri prenosih zunaj EGP se
+          ponudniki opirajo na okvir EU–ZDA za varstvo podatkov ali standardne
+          pogodbene klavzule. Kopijo jamstev dobite na zahtevo.
         </p>
       </section>
 

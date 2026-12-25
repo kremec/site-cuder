@@ -83,8 +83,7 @@ const stepCount = questions.length + 1;
         class="h-full bg-orange"
         style={{ width: `${100 / stepCount}%` }}
         data-contact-progress
-      >
-      </div>
+      ></div>
     </div>
 
     {/* Inactive questions reserve space to keep Back and Next in place. */}
@@ -95,77 +94,80 @@ const stepCount = questions.length + 1;
         data-contact-step
         disabled
       >
-        <legend
-          class="font-display text-2xl font-black leading-tight sm:text-3xl"
-        >
+        <legend class="font-display text-2xl font-black leading-tight sm:text-3xl">
           Pri čem vam lahko pomagamo?
         </legend>
         <p class="mt-2 mb-4 text-ink/80" id="contact-service-hint">
           Izberite storitev za nadaljevanje.
         </p>
         <div class="grid gap-2">
-          {
-            services.map(({ label, title, hint, placeholder }) => (
-              <button
-                class="flex min-h-12 items-center justify-between gap-3 border border-ink/35 bg-white/45 px-4 py-2 text-left font-bold enabled:cursor-pointer aria-[current]:inset-ring disabled:opacity-60"
-                type="button"
-                value={label}
-                data-title={title}
-                data-hint={hint}
-                data-placeholder={placeholder}
-              >
-                {label}
-                <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
-              </button>
-            ))
-          }
+          {services.map(({ label, title, hint, placeholder }) => (
+            <button
+              class="flex min-h-12 items-center justify-between gap-3 border border-ink/35 bg-white/45 px-4 py-2 text-left font-bold enabled:cursor-pointer aria-[current]:inset-ring disabled:opacity-60"
+              type="button"
+              value={label}
+              data-title={title}
+              data-hint={hint}
+              data-placeholder={placeholder}
+            >
+              {label}
+              <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+            </button>
+          ))}
         </div>
         <noscript>
           <p class="mt-4">
-            Za povpraševanje nas <a class="underline" href={CONTACT_PHONE_LINK}
-              >pokličite</a
-            > ali nam <a class="underline" href={CONTACT_EMAIL_LINK}>pišite</a>.
+            Za povpraševanje nas{" "}
+            <a class="underline" href={CONTACT_PHONE_LINK}>
+              pokličite
+            </a>{" "}
+            ali nam{" "}
+            <a class="underline" href={CONTACT_EMAIL_LINK}>
+              pišite
+            </a>
+            .
           </p>
         </noscript>
       </fieldset>
-      {
-        questions.map(({ name, title, hint, rows, ...input }, index) => {
-          const Field = rows ? "textarea" : "input";
-          const enterKeyHint = index === questions.length - 1 ? "send" : "next";
-          return (
-            <div
-              class="col-start-1 row-start-1 inert:invisible"
-              data-contact-step
-              inert
+      {questions.map(({ name, title, hint, rows, ...input }, index) => {
+        const Field = rows ? "textarea" : "input";
+        const enterKeyHint = index === questions.length - 1 ? "send" : "next";
+        return (
+          <div
+            class="col-start-1 row-start-1 inert:invisible"
+            data-contact-step
+            inert
+          >
+            <label
+              class="block font-display text-2xl font-black leading-tight sm:text-3xl"
+              for={`contact-${name}`}
             >
-              <label
-                class="block font-display text-2xl font-black leading-tight sm:text-3xl"
-                for={`contact-${name}`}
-              >
-                {title}
-              </label>
-              <p class="mt-2 mb-4 text-ink/80" id={`contact-${name}-hint`}>
-                {hint}
-              </p>
-              <Field
-                class="block w-full border border-ink/40 bg-white/45 px-4 py-3 focus:border-ink focus-visible:-outline-offset-2!"
-                id={`contact-${name}`}
-                aria-describedby={`contact-${name}-hint`}
-                name={name}
-                rows={rows}
-                enterkeyhint={rows ? undefined : enterKeyHint}
-                {...input}
-              />
-            </div>
-          );
-        })
-      }
+              {title}
+            </label>
+            <p class="mt-2 mb-4 text-ink/80" id={`contact-${name}-hint`}>
+              {hint}
+            </p>
+            <Field
+              class="block w-full border border-ink/40 bg-white/45 px-4 py-3 focus:border-ink focus-visible:-outline-offset-2!"
+              id={`contact-${name}`}
+              aria-describedby={`contact-${name}-hint`}
+              name={name}
+              rows={rows}
+              enterkeyhint={rows ? undefined : enterKeyHint}
+              {...input}
+            />
+          </div>
+        );
+      })}
     </div>
 
     <div role="alert">
       <p class="px-5 pb-3 font-bold sm:px-7" data-contact-error hidden>
         Pošiljanje ni uspelo. Poskusite znova ali nas
-        <a class="underline" href={CONTACT_PHONE_LINK}>pokličite</a>.
+        <a class="underline" href={CONTACT_PHONE_LINK}>
+          pokličite
+        </a>
+        .
       </p>
     </div>
     <fieldset

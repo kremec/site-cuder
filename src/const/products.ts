@@ -37,7 +37,8 @@ export const products = [
         image: fixedScreen,
         alt: "Spodnji vogal fiksnega komarnika s kovinskim pritrdilom ob belem oknu",
         credit: {
-          title: "Fenster-Spannrahmen richtig einsetzen - Hansen Insektenschutz",
+          title:
+            "Fenster-Spannrahmen richtig einsetzen - Hansen Insektenschutz",
           author: "Tom Rothenbücher",
           href: "https://www.youtube.com/watch?v=pCT-ZewPDH0&t=26s",
           license: "CC BY",
