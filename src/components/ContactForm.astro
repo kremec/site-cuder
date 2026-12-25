@@ -75,7 +75,7 @@ const stepCount = questions.length + 1;
     novalidate
     data-contact-form
   >
-    <div class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 px-5 py-4 sm:px-7">
       <p class="text-sm font-bold tracking-wider">POVPRAŠEVANJE</p>
       <output class="text-sm font-bold">Korak 1 od {stepCount}</output>
     </div>
@@ -172,7 +172,7 @@ const stepCount = questions.length + 1;
       </p>
     </div>
     <fieldset
-      class="flex min-w-0 justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
+      class="flex min-w-0 flex-wrap justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
       data-contact-actions
       hidden
     >
@@ -193,7 +193,7 @@ const stepCount = questions.length + 1;
     </fieldset>
   </form>
   <div data-contact-success hidden>
-    <div class="flex items-center justify-between gap-4 px-5 py-2.5 text-xs font-bold sm:px-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 text-xs font-bold sm:px-7">
       <p class="tracking-wider">POVPRAŠEVANJE</p>
       <p>Poslano</p>
     </div>

@@ -31,7 +31,7 @@ const steps = [
 <section class="bg-charcoal px-5 md:px-12 xl:px-16 py-20 md:py-24" id="kako">
   <div class="mx-auto grid lg:grid-cols-2 max-w-7xl gap-12 lg:gap-20 lg:items-center">
     <header>
-      <h2 class="font-display text-5xl max-sm:text-3xl xl:text-6xl font-black leading-none tracking-tight whitespace-nowrap text-cream">
+      <h2 class="font-display text-5xl max-sm:text-3xl xl:text-6xl font-black leading-none tracking-tight text-cream">
         HITRO DO REŠITVE.
       </h2>
       <p class="mt-6 max-w-md leading-relaxed text-cream">
@@ -55,16 +55,16 @@ const steps = [
             <h3 class="flex-1 font-bold text-cream">{title}</h3>
             <ChevronDown class="text-orange size-6 group-open:rotate-180 motion-safe:transition-transform" />
           </summary>
-          <div class="relative aspect-video overflow-hidden">
+          <div class="relative grid">
             <Image
-              class="size-full object-cover"
+              class="col-start-1 row-start-1 aspect-video min-h-full w-full object-cover"
               src={image}
               alt={alt}
               widths={[480, 640, 768, 960, 1280]}
               sizes="(min-width: 1408px) 604px, (min-width: 1024px) calc(50vw - 5rem), calc(100vw - 2.5rem)"
             />
-            <div class="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent" />
-            <p class="absolute bottom-0 max-w-xl p-6 md:text-lg leading-relaxed text-cream">
+            <div class="absolute inset-0 bg-linear-to-t from-black to-black/55 sm:to-transparent" />
+            <p class="relative col-start-1 row-start-1 self-end max-w-xl p-3 sm:p-6 md:text-lg leading-relaxed text-cream">
               {copy}
             </p>
           </div>
