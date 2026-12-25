@@ -236,7 +236,9 @@ const stepCount = questions.length + 1;
     "[data-contact-actions]",
   )!;
   const back = actions.querySelector<HTMLButtonElement>("[data-contact-back]")!;
-  const submitButton = actions.querySelector("button[type=submit]")!;
+  const submitButton = actions.querySelector<HTMLButtonElement>(
+    "button[type=submit]",
+  )!;
   const error = form.querySelector<HTMLElement>("[data-contact-error]")!;
   const success = document.querySelector<HTMLElement>(
     "[data-contact-success]",
@@ -284,6 +286,14 @@ const stepCount = questions.length + 1;
   serviceStep.disabled = false;
   locationField.addEventListener("input", updateAction);
   back.addEventListener("click", () => showStep(step - 1));
+  // Next becomes Send in place, so a repeated activation can send an edited draft.
+  submitButton.addEventListener("click", (event) => {
+    if (step === lastStep && event.detail > 1) event.preventDefault();
+  });
+  form.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.repeat && event.target !== messageField)
+      event.preventDefault();
+  });
   success.querySelector("button")!.addEventListener("click", () => {
     selectedService()?.removeAttribute("aria-current");
     success.hidden = true;
