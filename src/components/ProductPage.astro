@@ -23,7 +23,7 @@ const photoCredits = product.variants.flatMap((variant) =>
   description={product.description}
 >
   <Header />
-  <main id="main-content">
+  <main id="main-content" class="wrap-anywhere [--spacing:min(0.25rem,1.25vw)]">
     <section class="px-5 py-12 md:px-12 md:py-20 xl:px-16">
       <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -74,7 +74,7 @@ const photoCredits = product.variants.flatMap((variant) =>
           </header>
           <div class="grid gap-5 sm:grid-cols-2">
             {product.variants.map((variant) => (
-              <figure class="relative grid min-h-72 content-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
+              <figure class="@container relative grid w-full min-h-[18rem] content-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
                 <Picture
                   class="absolute inset-0 size-full object-cover saturate-90"
                   src={variant.image}
@@ -88,7 +88,7 @@ const photoCredits = product.variants.flatMap((variant) =>
                 />
                 <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(transparent,#0006,rgb(0_0_0/95%))]" />
                 <figcaption class="relative max-w-prose text-white">
-                  <h3 class="text-2xl/tight font-black uppercase">
+                  <h3 class="text-[min(1.5rem,12cqw)] leading-tight font-black uppercase">
                     {variant.name}
                   </h3>
                   <p class="mt-2 text-sm/relaxed sm:text-base/relaxed">
