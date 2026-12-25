@@ -296,6 +296,15 @@ const stepCount = questions.length + 1;
     const field = activeField();
     if (form.hasAttribute("aria-busy") || !field) return;
     field.value = field.value.trim();
+    if (field.name === "contact") {
+      const email = /[^\s@]+@[^\s@]+\.[^\s@]+/.test(field.value);
+      const phone = field.value.replace(/\S*@\S*|\D/g, "").length >= 7;
+      field.setCustomValidity(
+        email || phone
+          ? ""
+          : "Vpišite veljavno telefonsko številko ali e-poštni naslov.",
+      );
+    }
     if (!field.reportValidity()) return;
 
     if (step < lastStep) {
