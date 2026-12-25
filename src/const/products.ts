@@ -1,9 +1,6 @@
 import mosquitoScreens from "@/assets/images/mosquito-screens.webp";
 import rollerBlinds from "@/assets/images/roller-blinds.webp";
 import rollerShutters from "@/assets/images/roller-shutters.webp";
-import venetianBlinds from "@/assets/images/venetian-blinds.webp";
-// Product illustration generated with OpenAI ImageGen.
-import verticalBlinds from "@/assets/images/vertical-blinds.webp";
 // Alec Adriano, Pexels License: https://www.pexels.com/photo/36197104/
 import internalBlinds from "@/assets/images/variants/blinds-internal.webp";
 // Tanya Semenchuk, Unsplash License: https://unsplash.com/photos/a-table-and-chairs-in-a-room-EyhmdoIQpCQ
@@ -16,6 +13,9 @@ import rollerScreen from "@/assets/images/variants/screens-roller.webp";
 import slidingScreen from "@/assets/images/variants/screens-sliding.webp";
 // Emiliano Vittoriosi, Unsplash License: https://unsplash.com/photos/closed-white-roller-shutter-rgUbzEkdblk
 import concealedShutters from "@/assets/images/variants/shutters-concealed.webp";
+import venetianBlinds from "@/assets/images/venetian-blinds.webp";
+// Product illustration generated with OpenAI ImageGen.
+import verticalBlinds from "@/assets/images/vertical-blinds.webp";
 
 export const products = [
   {

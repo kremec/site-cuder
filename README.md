@@ -6,14 +6,15 @@ Use Bun and Node.js 22.23.4 or newer. Install the locked dependencies with
 `bun install --frozen-lockfile`.
 
 - `bun run dev` starts the local development server.
-- `bun run check` checks Astro and TypeScript.
 - `bun run build` generates the static site in `dist/`.
 - `bun run preview` serves the last static build.
-- `bun run verify` checks formatting, audits dependencies, runs type checks and builds the site.
+
+Installing dependencies in a Git checkout registers a pre-commit hook.
+It checks formatting with Oxfmt, lints with Oxlint and runs Astro’s type checker.
+It also runs the Business Profile tests without contacting Google or PostHog.
 
 Development runs the local Cloudflare Worker with Wrangler. Static preview
-does not run the contact endpoint. Verification also runs the Business Profile
-sync tests without contacting Google or PostHog.
+does not run the contact endpoint.
 
 ## Shareable previews
 
