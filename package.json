@@ -6,7 +6,7 @@
     "dev": "wrangler dev --local --live-reload",
     "build": "astro build",
     "preview": "astro preview",
-    "prepare": "test ! -d .git || git config --local include.path ../.githooks/.gitconfig"
+    "prepare": "[ ! -e .git ] || git config --local --fixed-value --replace-all include.path ../.githooks/.gitconfig ../.githooks/.gitconfig"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
