@@ -7,7 +7,7 @@ import heroBackground from "@/assets/images/hero-background.webp";
 
 <section
   id="hero"
-  class="@container relative h-120 md:h-136 xl:h-144 overflow-hidden bg-brand"
+  class="@container relative wrap-normal overflow-hidden bg-brand"
 >
   <Image
     class="absolute inset-0 size-full object-cover"
@@ -20,32 +20,34 @@ import heroBackground from "@/assets/images/hero-background.webp";
   />
   <div class="absolute inset-0 bg-linear-to-b from-black/20 to-black/60"></div>
 
-  <h1 class="absolute inset-x-5 md:inset-x-12 xl:inset-x-16 top-20 mx-auto max-w-7xl text-[min(6rem,30vw)] sm:text-9xl font-bold leading-none tracking-tighter text-cream drop-shadow-hard">
-    <span class="sr-only">Senčila </span>Cuder
-  </h1>
+  <div class="relative flex min-h-120 md:min-h-136 xl:min-h-144 flex-col justify-between gap-4 px-5 md:px-12 xl:px-16 pt-20 pb-6">
+    <h1 class="mx-auto w-full max-w-7xl text-[min(6rem,30vw)] sm:text-9xl font-bold leading-none tracking-tighter text-cream drop-shadow-hard">
+      <span class="sr-only">Senčila </span>Cuder
+    </h1>
 
-  <div class="absolute inset-x-5 md:inset-x-12 xl:inset-x-16 bottom-6 mx-auto grid max-w-7xl grid-cols-3 sm:grid-cols-2 lg:grid-cols-4 items-end gap-3">
-    <div class="col-span-3 sm:col-span-2 -rotate-1">
-      <p class="mb-3 w-max max-w-full bg-cream px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-balance text-ink drop-shadow-hard">
-        SERVIS, IZDELAVA IN MONTAŽA SENČIL.
-      </p>
-      <p class="ml-3 w-max max-w-full bg-charcoal px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-white drop-shadow-hard">
-        KOMARNIKI. ŽALUZIJE. ROLOJI.
-      </p>
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-3 sm:grid-cols-2 lg:grid-cols-4 items-end gap-3">
+      <div class="col-span-3 sm:col-span-2 -rotate-1">
+        <p class="mb-3 w-max max-w-full bg-cream px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-balance text-ink drop-shadow-hard">
+          SERVIS, IZDELAVA IN MONTAŽA SENČIL.
+        </p>
+        <p class="ml-3 w-max max-w-full bg-charcoal px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-white drop-shadow-hard">
+          KOMARNIKI. ŽALUZIJE. ROLOJI.
+        </p>
+      </div>
+
+      <div class="flex @max-sm:col-span-full @sm:h-27 items-center bg-cream p-3 lg:p-4 drop-shadow-hard">
+        <strong class="@sm:w-min text-sm sm:text-lg leading-none text-ink">
+          UDOBJE. ZASEBNOST. ZAŠČITA.
+        </strong>
+      </div>
+
+      <a
+        class="relative col-span-2 @max-sm:col-span-full sm:col-span-1 flex min-h-27 @max-sm:min-h-20 items-center justify-between gap-2 bg-orange p-4 text-xl @max-sm:text-[min(1rem,7vw)] xl:text-2xl font-black leading-none text-white drop-shadow-hard"
+        href="#povprasevanje"
+      >
+        POŠLJITE POVPRAŠEVANJE
+        <ArrowUpRight class="@sm:absolute top-4 right-4 size-6" />
+      </a>
     </div>
-
-    <div class="flex @max-sm:col-span-full @sm:h-27 items-center bg-cream p-3 lg:p-4 drop-shadow-hard">
-      <strong class="@sm:w-min text-sm sm:text-lg leading-none text-ink">
-        UDOBJE. ZASEBNOST. ZAŠČITA.
-      </strong>
-    </div>
-
-    <a
-      class="relative col-span-2 @max-sm:col-span-full sm:col-span-1 flex h-27 @max-sm:h-20 items-center justify-between gap-2 bg-orange p-4 text-xl @max-sm:text-base xl:text-2xl font-black leading-none text-white drop-shadow-hard"
-      href="#povprasevanje"
-    >
-      POŠLJITE POVPRAŠEVANJE
-      <ArrowUpRight class="@sm:absolute top-4 right-4 size-6" />
-    </a>
   </div>
 </section>
