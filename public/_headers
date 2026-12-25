@@ -1,2 +1,5 @@
 /llms.txt
   Content-Type: text/plain; charset=UTF-8
+
+/_astro/*
+  Cache-Control: public, max-age=86400, immutable
