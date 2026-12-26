@@ -2,7 +2,7 @@
 import PostHog from "@/util/PostHog.astro";
 ---
 
-<section
+<form
   id="analytics-consent"
   aria-labelledby="analytics-consent-title"
   class="border-b border-ink/20 bg-white/40 px-5 py-2 md:px-12 xl:px-16"
@@ -17,26 +17,17 @@ import PostHog from "@/util/PostHog.astro";
           Več o statistiki
         </a>
       </p>
-      <p role="status" id="analytics-error"></p>
+      <p role="status" id="analytics-error" hidden>
+        Brskalnik ni mogel shraniti izbire. Statistika je na tej strani
+        izklopljena.
+      </p>
     </div>
-    <div class="flex flex-wrap gap-2">
-      <button
-        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
-        type="button"
-        value="deny"
-      >
-        Zavrni
-      </button>
-      <button
-        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
-        type="button"
-        value="allow"
-      >
-        Dovoli
-      </button>
+    <div class="flex flex-wrap gap-2 *:min-h-11 *:cursor-pointer *:border *:border-current *:px-4 *:text-sm *:font-bold">
+      <button value="deny">Zavrni</button>
+      <button value="allow">Dovoli</button>
     </div>
   </div>
-</section>
+</form>
 
 <PostHog />
 
@@ -44,56 +35,51 @@ import PostHog from "@/util/PostHog.astro";
   declare function startPostHog(config: Record<string, unknown>): void;
 
   const key = "analytics-consent";
-  let disabledForPage = false;
+  let storageFailed = false;
 
   function readChoice() {
-    if (disabledForPage) return null;
     try {
-      const choice = localStorage.getItem(key);
-      return choice === "allow" || choice === "deny" ? choice : null;
+      return storageFailed ? null : localStorage.getItem(key);
     } catch {
       return null;
     }
   }
 
-  const panel = document.getElementById(key)!;
-  const disable = document.getElementById("disable-analytics")!;
-  const error = document.getElementById("analytics-error")!;
+  render(document);
 
-  const updateConsent = () => {
+  function render(page: Document) {
+    const banner = page.getElementById(key);
+    if (!banner) return;
+
     const choice = readChoice();
-    panel.hidden = choice !== null;
-    disable.hidden = choice !== "allow";
+    banner.onsubmit = saveChoice;
+    banner.hidden = choice === "allow" || choice === "deny";
+    page.getElementById("disable-analytics")!.hidden = choice !== "allow";
+    page.getElementById("analytics-error")!.hidden = !storageFailed;
     if (choice === "allow") startAnalytics();
-  };
-
-  updateConsent();
-
-  const saveChoice = (choice: string | null) => {
-    try {
-      if (choice === null) localStorage.removeItem(key);
-      else localStorage.setItem(key, choice);
-      disabledForPage = false;
-      error.textContent = "";
-    } catch {
-      disabledForPage = true;
-      error.textContent =
-        "Brskalnik ni mogel shraniti izbire. Statistika je na tej strani izklopljena.";
-    }
-
-    updateConsent();
-    if (panel.hidden) {
-      document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
-    } else {
-      panel.focus({ preventScroll: true });
-      panel.scrollIntoView({ block: "nearest" });
-    }
-  };
-
-  for (const button of panel.querySelectorAll("button")) {
-    button.onclick = () => saveChoice(button.value);
   }
-  disable.onclick = () => saveChoice(null);
+
+  function saveChoice(event: SubmitEvent) {
+    event.preventDefault();
+    const choice = event.submitter?.getAttribute("value");
+    if (!choice) return;
+
+    try {
+      if (choice === "disable") localStorage.removeItem(key);
+      else localStorage.setItem(key, choice);
+      storageFailed = false;
+    } catch {
+      storageFailed = true;
+    }
+
+    render(document);
+    const banner = document.getElementById(key)!;
+    const target = banner.hidden
+      ? document.querySelector<HTMLElement>('a[href="#main-content"]')!
+      : banner;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "nearest" });
+  }
 
   function startAnalytics() {
     if ("posthog" in window) return;
@@ -105,9 +91,8 @@ import PostHog from "@/util/PostHog.astro";
       disable_beacon: true,
       fetch_options: {
         get signal() {
-          return hasConsent()
-            ? AbortSignal.timeout(60_000)
-            : AbortSignal.abort();
+          if (!hasConsent()) return AbortSignal.abort();
+          return AbortSignal.timeout(60_000);
         },
       },
     });
