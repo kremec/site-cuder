@@ -17,5 +17,6 @@ SELECT JSONExtractString(keyword, 'search_term') AS `Search term`,
 FROM terms
 ORDER BY if(JSONHas(keyword, 'impressions'),
     JSONExtractInt(keyword, 'impressions'), JSONExtractInt(keyword, 'threshold')) DESC,
+    JSONHas(keyword, 'impressions') DESC,
     `Search term`
 LIMIT 10

@@ -19,7 +19,10 @@ daily AS (
 ),
 metrics AS (
     SELECT day, arrayJoin([
-        (1, 'Profile views (Search + Maps)', snapshot.1 + snapshot.2 + snapshot.3 + snapshot.4),
+        (1, 'Profile views (Search + Maps)', if(
+            coalesce(snapshot.1, snapshot.2, snapshot.3, snapshot.4) IS NULL, NULL,
+            ifNull(snapshot.1, 0) + ifNull(snapshot.2, 0) + ifNull(snapshot.3, 0) + ifNull(snapshot.4, 0)
+        )),
         (2, 'Call button clicks', snapshot.5),
         (3, 'Website button clicks', snapshot.6),
         (4, 'Direction requests', snapshot.7),
