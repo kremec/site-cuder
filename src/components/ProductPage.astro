@@ -23,7 +23,7 @@ const photoCredits = product.variants.flatMap((variant) =>
   description={product.description}
 >
   <Header />
-  <main id="main-content" class="wrap-anywhere [--spacing:min(0.25rem,1.25vw)]">
+  <main id="main-content" class="@container wrap-anywhere">
     <section class="px-5 py-12 md:px-12 md:py-20 xl:px-16">
       <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -65,24 +65,24 @@ const photoCredits = product.variants.flatMap((variant) =>
     </section>
 
     {product.variants.length > 0 && (
-      <section class="mb-12 bg-orange px-5 py-16 text-charcoal md:mb-16 md:px-12 md:py-20 xl:px-16">
-        <div class="mx-auto max-w-7xl">
+      <section class="mb-12 bg-orange px-5 @max-3xs:px-2 py-16 text-charcoal md:mb-16 md:px-12 md:py-20 xl:px-16">
+        <div class="@container mx-auto max-w-7xl">
           <header class="mb-10 grid lg:grid-cols-2 gap-6 lg:gap-20">
             <h2 class="font-display text-4xl/none font-black tracking-tight md:text-5xl/none">
               {product.variantsTitle}
             </h2>
             <p class="max-w-xl leading-relaxed">{product.variantsIntro}</p>
           </header>
-          <div class="grid gap-5 sm:grid-cols-2">
+          <div class="grid gap-5 sm:@xl:grid-cols-2">
             {product.variants.map((variant) => (
-              <figure class="@container relative grid w-full min-h-[18rem] content-end overflow-hidden p-5 md:p-8 lg:aspect-4/3">
+              <figure class="relative grid w-full min-h-72 content-end overflow-hidden p-5 @max-3xs:p-2 md:p-8 lg:aspect-4/3">
                 <Picture
                   class="absolute inset-0 size-full object-cover saturate-90"
                   src={variant.image}
                   alt={variant.alt}
                   width={960}
                   widths={[320, 480, 640, 960]}
-                  sizes="(min-width: 640px) 50vw, 100vw"
+                  sizes="auto, (min-width: 640px) 50vw, 100vw"
                   formats={["avif"]}
                   fallbackFormat="webp"
                   quality={60}
@@ -90,7 +90,7 @@ const photoCredits = product.variants.flatMap((variant) =>
                 />
                 <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(transparent,#0006,rgb(0_0_0/95%))]" />
                 <figcaption class="relative max-w-prose text-white">
-                  <h3 class="text-[min(1.5rem,12cqw)] leading-tight font-black uppercase">
+                  <h3 class="text-2xl/tight @max-3xs:text-base font-black uppercase">
                     {variant.name}
                   </h3>
                   <p class="mt-2 text-sm/relaxed sm:text-base/relaxed">
