@@ -42,50 +42,48 @@ import PostHog from "@/util/PostHog.astro";
 
 <script>
   const key = "analytics-consent";
-  const panel = document.querySelector<HTMLElement>("#analytics-consent")!;
-  const settings = document.querySelector<HTMLButtonElement>(
-    "[data-analytics-settings]",
-  )!;
-  const error = panel.querySelector<HTMLElement>("[data-analytics-error]")!;
   declare const startPostHog: (consentConfig: Record<string, unknown>) => void;
 
-  let openedFromSettings = false;
   let analyticsStarted = false;
 
   function readChoice() {
     try {
-      return localStorage.getItem(key);
+      const choice = localStorage.getItem(key);
+      return choice === "allow" || choice === "deny" ? choice : null;
     } catch {
       return null;
     }
   }
 
-  function showPanel(show: boolean) {
-    panel.hidden = !show;
-    settings.setAttribute("aria-expanded", String(show));
+  const panel = document.getElementById(key)!;
+  const settings = document.querySelector<HTMLButtonElement>(
+    "[data-analytics-settings]",
+  )!;
+  const error = panel.querySelector<HTMLElement>("[data-analytics-error]")!;
+  let returnTo = document.querySelector<HTMLElement>(
+    'a[href="#main-content"]',
+  )!;
+
+  function showPanel(open: boolean, focus?: HTMLElement) {
+    panel.hidden = !open;
+    settings.ariaExpanded = String(open);
+    focus?.focus({ preventScroll: true });
+    focus?.scrollIntoView({ block: "nearest" });
   }
 
   const choice = readChoice();
   settings.hidden = false;
-  showPanel(choice !== "allow" && choice !== "deny");
+  showPanel(!choice);
   if (choice === "allow") startAnalytics();
 
-  function focusControl(element: HTMLElement) {
-    element.focus({ preventScroll: true });
-    element.scrollIntoView({ block: "nearest" });
-  }
-
-  settings.addEventListener("click", () => {
-    openedFromSettings = true;
+  settings.onclick = () => {
+    returnTo = settings;
     error.textContent = "";
-    showPanel(true);
-    focusControl(panel);
-  });
+    showPanel(true, panel);
+  };
 
-  for (const button of panel.querySelectorAll<HTMLButtonElement>(
-    "[data-analytics-choice]",
-  )) {
-    button.addEventListener("click", () => {
+  for (const button of panel.querySelectorAll("button")) {
+    button.onclick = () => {
       const next = button.dataset.analyticsChoice!;
       try {
         localStorage.setItem(key, next);
@@ -94,13 +92,9 @@ import PostHog from "@/util/PostHog.astro";
         return;
       }
 
-      showPanel(false);
-      if (openedFromSettings) focusControl(settings);
-      else
-        document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
-      openedFromSettings = false;
+      showPanel(false, returnTo);
       if (next === "allow") startAnalytics();
-    });
+    };
   }
 
   function startAnalytics() {
