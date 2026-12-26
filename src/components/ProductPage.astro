@@ -52,6 +52,7 @@ const photoCredits = product.variants.flatMap((variant) =>
             class="aspect-4/3 w-full object-cover"
             src={product.image}
             alt={product.alt}
+            width={960}
             widths={[480, 640, 960, 1280]}
             sizes="(min-width: 1408px) 600px, (min-width: 1024px) calc(50vw - 5rem), calc(100vw - 2.5rem)"
             formats={["avif"]}
@@ -79,6 +80,7 @@ const photoCredits = product.variants.flatMap((variant) =>
                   class="absolute inset-0 size-full object-cover saturate-90"
                   src={variant.image}
                   alt={variant.alt}
+                  width={960}
                   widths={[320, 480, 640, 960]}
                   sizes="(min-width: 640px) 50vw, 100vw"
                   formats={["avif"]}
