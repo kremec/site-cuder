@@ -45,8 +45,10 @@ import PostHog from "@/util/PostHog.astro";
   declare const startPostHog: (consentConfig: Record<string, unknown>) => void;
 
   let analyticsStarted = false;
+  let revoked = false;
 
   function readChoice() {
+    if (revoked) return null;
     try {
       const choice = localStorage.getItem(key);
       return choice === "allow" || choice === "deny" ? choice : null;
@@ -56,30 +58,26 @@ import PostHog from "@/util/PostHog.astro";
   }
 
   const panel = document.getElementById(key)!;
-  const settings = document.querySelector<HTMLButtonElement>(
-    "[data-analytics-settings]",
-  )!;
+  const disable = document.getElementById("disable-analytics")!;
   const error = panel.querySelector<HTMLElement>("[data-analytics-error]")!;
-  let returnTo = document.querySelector<HTMLElement>(
-    'a[href="#main-content"]',
-  )!;
-
-  function showPanel(open: boolean, focus?: HTMLElement) {
-    panel.hidden = !open;
-    settings.ariaExpanded = String(open);
-    focus?.focus({ preventScroll: true });
-    focus?.scrollIntoView({ block: "nearest" });
-  }
-
   const choice = readChoice();
-  settings.hidden = false;
-  showPanel(!choice);
+  panel.hidden = !!choice;
+  disable.hidden = choice !== "allow";
   if (choice === "allow") startAnalytics();
 
-  settings.onclick = () => {
-    returnTo = settings;
+  disable.onclick = () => {
+    disable.hidden = true;
+    panel.hidden = false;
     error.textContent = "";
-    showPanel(true, panel);
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      revoked = true;
+      error.textContent =
+        "Statistika je na tej strani izklopljena, vendar brskalnik spremembe ni mogel shraniti.";
+    }
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "nearest" });
   };
 
   for (const button of panel.querySelectorAll("button")) {
@@ -91,8 +89,10 @@ import PostHog from "@/util/PostHog.astro";
         error.textContent = "Izbire ni bilo mogoče shraniti v brskalnik.";
         return;
       }
-
-      showPanel(false, returnTo);
+      revoked = false;
+      panel.hidden = true;
+      disable.hidden = next !== "allow";
+      document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
       if (next === "allow") startAnalytics();
     };
   }
