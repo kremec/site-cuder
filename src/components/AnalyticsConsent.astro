@@ -1,8 +1,5 @@
 ---
 import PostHog from "@/util/PostHog.astro";
-
-const buttonClass =
-  "min-h-11 cursor-pointer border border-current px-4 text-sm font-bold";
 ---
 
 <section
@@ -23,10 +20,18 @@ const buttonClass =
       <p role="status" id="analytics-error"></p>
     </div>
     <div class="flex flex-wrap gap-2">
-      <button class={buttonClass} type="button" value="deny">
+      <button
+        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
+        type="button"
+        value="deny"
+      >
         Zavrni
       </button>
-      <button class={buttonClass} type="button" value="allow">
+      <button
+        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
+        type="button"
+        value="allow"
+      >
         Dovoli
       </button>
     </div>
@@ -36,12 +41,10 @@ const buttonClass =
 <PostHog />
 
 <script>
-  declare function startPostHog(hasConsent: () => boolean): void;
+  declare function startPostHog(config: Record<string, unknown>): void;
 
   const key = "analytics-consent";
   let disabledForPage = false;
-
-  const hasConsent = () => readChoice() === "allow";
 
   function readChoice() {
     if (disabledForPage) return null;
@@ -61,7 +64,7 @@ const buttonClass =
     const choice = readChoice();
     panel.hidden = choice !== null;
     disable.hidden = choice !== "allow";
-    if (choice === "allow") startPostHog(hasConsent);
+    if (choice === "allow") startAnalytics();
   };
 
   updateConsent();
@@ -91,4 +94,22 @@ const buttonClass =
     button.onclick = () => saveChoice(button.value);
   }
   disable.onclick = () => saveChoice(null);
+
+  function startAnalytics() {
+    if ("posthog" in window) return;
+
+    const hasConsent = () => readChoice() === "allow";
+    startPostHog({
+      before_send: (event: unknown) => (hasConsent() ? event : null),
+      // Queued events and retries skip before_send. Check again at dispatch.
+      disable_beacon: true,
+      fetch_options: {
+        get signal() {
+          return hasConsent()
+            ? AbortSignal.timeout(60_000)
+            : AbortSignal.abort();
+        },
+      },
+    });
+  }
 </script>
