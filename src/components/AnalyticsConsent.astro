@@ -1,5 +1,8 @@
 ---
 import PostHog from "@/util/PostHog.astro";
+
+const buttonClass =
+  "min-h-11 cursor-pointer border border-current px-4 text-sm font-bold";
 ---
 
 <section
@@ -17,21 +20,13 @@ import PostHog from "@/util/PostHog.astro";
           Več o statistiki
         </a>
       </p>
-      <p role="status" data-analytics-error></p>
+      <p role="status" id="analytics-error"></p>
     </div>
     <div class="flex flex-wrap gap-2">
-      <button
-        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
-        type="button"
-        data-analytics-choice="deny"
-      >
+      <button class={buttonClass} type="button" value="deny">
         Zavrni
       </button>
-      <button
-        class="min-h-11 cursor-pointer border border-current px-4 text-sm font-bold"
-        type="button"
-        data-analytics-choice="allow"
-      >
+      <button class={buttonClass} type="button" value="allow">
         Dovoli
       </button>
     </div>
@@ -41,14 +36,15 @@ import PostHog from "@/util/PostHog.astro";
 <PostHog />
 
 <script>
-  const key = "analytics-consent";
-  declare const startPostHog: (consentConfig: Record<string, unknown>) => void;
+  declare function startPostHog(hasConsent: () => boolean): void;
 
-  let analyticsStarted = false;
-  let revoked = false;
+  const key = "analytics-consent";
+  let disabledForPage = false;
+
+  const hasConsent = () => readChoice() === "allow";
 
   function readChoice() {
-    if (revoked) return null;
+    if (disabledForPage) return null;
     try {
       const choice = localStorage.getItem(key);
       return choice === "allow" || choice === "deny" ? choice : null;
@@ -59,60 +55,40 @@ import PostHog from "@/util/PostHog.astro";
 
   const panel = document.getElementById(key)!;
   const disable = document.getElementById("disable-analytics")!;
-  const error = panel.querySelector<HTMLElement>("[data-analytics-error]")!;
-  const choice = readChoice();
-  panel.hidden = !!choice;
-  disable.hidden = choice !== "allow";
-  if (choice === "allow") startAnalytics();
+  const error = document.getElementById("analytics-error")!;
 
-  disable.onclick = () => {
-    disable.hidden = true;
-    panel.hidden = false;
-    error.textContent = "";
+  const updateConsent = () => {
+    const choice = readChoice();
+    panel.hidden = choice !== null;
+    disable.hidden = choice !== "allow";
+    if (choice === "allow") startPostHog(hasConsent);
+  };
+
+  updateConsent();
+
+  const saveChoice = (choice: string | null) => {
     try {
-      localStorage.removeItem(key);
+      if (choice === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, choice);
+      disabledForPage = false;
+      error.textContent = "";
     } catch {
-      revoked = true;
+      disabledForPage = true;
       error.textContent =
-        "Statistika je na tej strani izklopljena, vendar brskalnik spremembe ni mogel shraniti.";
+        "Brskalnik ni mogel shraniti izbire. Statistika je na tej strani izklopljena.";
     }
-    panel.focus({ preventScroll: true });
-    panel.scrollIntoView({ block: "nearest" });
+
+    updateConsent();
+    if (panel.hidden) {
+      document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
+    } else {
+      panel.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: "nearest" });
+    }
   };
 
   for (const button of panel.querySelectorAll("button")) {
-    button.onclick = () => {
-      const next = button.dataset.analyticsChoice!;
-      try {
-        localStorage.setItem(key, next);
-      } catch {
-        error.textContent = "Izbire ni bilo mogoče shraniti v brskalnik.";
-        return;
-      }
-      revoked = false;
-      panel.hidden = true;
-      disable.hidden = next !== "allow";
-      document.querySelector<HTMLElement>('a[href="#main-content"]')?.focus();
-      if (next === "allow") startAnalytics();
-    };
+    button.onclick = () => saveChoice(button.value);
   }
-
-  function startAnalytics() {
-    if (analyticsStarted) return;
-    analyticsStarted = true;
-
-    startPostHog({
-      before_send: (event: unknown) =>
-        readChoice() === "allow" ? event : null,
-      // Check consent at dispatch too: queued events and retries skip before_send.
-      disable_beacon: true,
-      fetch_options: {
-        get signal() {
-          return readChoice() === "allow"
-            ? AbortSignal.timeout(60_000)
-            : AbortSignal.abort();
-        },
-      },
-    });
-  }
+  disable.onclick = () => saveChoice(null);
 </script>
