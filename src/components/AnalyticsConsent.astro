@@ -17,9 +17,11 @@ import PostHog from "@/util/PostHog.astro";
           Več o statistiki
         </a>
       </p>
-      <p role="status" id="analytics-error" hidden>
-        Brskalnik ni mogel shraniti izbire. Statistika je na tej strani
-        izklopljena.
+      <p role="status">
+        <span id="analytics-error" hidden>
+          Brskalnik ni mogel shraniti izbire. Statistika je na tej strani
+          izklopljena.
+        </span>
       </p>
     </div>
     <div class="flex flex-wrap gap-2 *:min-h-11 *:cursor-pointer *:border *:border-current *:px-4 *:text-sm *:font-bold">
