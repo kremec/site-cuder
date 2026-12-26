@@ -12,17 +12,17 @@ import {
 } from "@/const/names";
 ---
 
-<header class="sticky top-0 z-50 h-16 md:h-18 border-b border-black/10 bg-cream/80 px-5 md:px-12 xl:px-16 backdrop-blur-2xl">
+<header class="@container sticky top-0 z-50 h-16 md:h-18 border-b border-black/10 bg-cream/80 px-5 md:px-12 xl:px-16 backdrop-blur-2xl">
   <div class="mx-auto flex h-full max-w-7xl items-center justify-between">
     <a
       class="flex items-center gap-3 text-xl font-black tracking-tight"
       href="/#hero"
     >
       <Image src={logo} width={40} height={40} format="svg" alt="" priority />
-      {SITE_TITLE}
+      <span class="@max-3xs:sr-only">{SITE_TITLE}</span>
     </a>
 
-    <div class="hidden lg:flex items-center gap-6">
+    <div class="hidden lg:@4xl:flex items-center gap-6">
       <a
         class="py-2 font-mono text-sm font-bold underline-offset-4 hover:underline"
         href={CONTACT_PHONE_LINK}
@@ -37,7 +37,7 @@ import {
       </a>
     </div>
 
-    <nav class="-mr-2 flex shrink-0 gap-1 sm:hidden" aria-label="Kontakt">
+    <nav class="-mr-2 flex shrink-0 gap-1 sm:@xl:hidden" aria-label="Kontakt">
       <a
         class="grid size-11 place-items-center"
         href={CONTACT_PHONE_LINK}
@@ -55,7 +55,7 @@ import {
     </nav>
 
     <nav
-      class="hidden sm:flex items-center gap-6"
+      class="hidden sm:@xl:flex items-center gap-6"
       aria-label="Glavna navigacija"
     >
       <a class="py-2 font-mono text-sm font-bold" href="/#zakaj">

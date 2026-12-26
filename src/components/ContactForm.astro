@@ -64,7 +64,7 @@ const stepCount = questions.length + 1;
 ---
 
 <div
-  class="min-w-0 self-start border border-ink bg-white/25"
+  class="@container min-w-0 self-start border border-ink bg-white/25"
   id="povprasevanje"
   tabindex="-1"
 >
@@ -75,7 +75,7 @@ const stepCount = questions.length + 1;
     novalidate
     data-contact-form
   >
-    <div class="flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 px-5 py-4 sm:px-7">
       <p class="text-sm font-bold tracking-wider">POVPRAŠEVANJE</p>
       <output class="text-sm font-bold">Korak 1 od {stepCount}</output>
     </div>
@@ -172,12 +172,12 @@ const stepCount = questions.length + 1;
       </p>
     </div>
     <fieldset
-      class="flex min-w-0 justify-end gap-3 border-t border-ink/20 px-5 py-4 sm:px-7"
+      class="flex min-w-0 @max-3xs:flex-wrap justify-end gap-3 border-t border-ink/20 px-5 @max-2xs:px-2 py-4 sm:px-7"
       data-contact-actions
       hidden
     >
       <button
-        class="mr-auto min-h-12 cursor-pointer px-2 font-bold disabled:opacity-60"
+        class="mr-auto min-h-12 whitespace-nowrap cursor-pointer px-2 font-bold disabled:opacity-60"
         type="button"
         data-contact-back
       >
@@ -185,7 +185,7 @@ const stepCount = questions.length + 1;
         Nazaj
       </button>
       <button
-        class="min-h-12 cursor-pointer bg-brand px-4 font-bold text-white focus-visible:outline-ink! aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
+        class="min-h-12 cursor-pointer bg-brand px-4 @max-3xs:px-1 font-bold text-white focus-visible:outline-ink! aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
         type="submit"
       >
         Naprej
@@ -193,7 +193,7 @@ const stepCount = questions.length + 1;
     </fieldset>
   </form>
   <div data-contact-success hidden>
-    <div class="flex items-center justify-between gap-4 px-5 py-2.5 text-xs font-bold sm:px-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 text-xs font-bold sm:px-7">
       <p class="tracking-wider">POVPRAŠEVANJE</p>
       <p>Poslano</p>
     </div>

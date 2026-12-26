@@ -9,7 +9,10 @@ import {
 } from "@/const/names";
 ---
 
-<section class="px-5 md:px-12 xl:px-16 py-20 md:py-24" id="kontakt">
+<section
+  class="px-5 @max-3xs:px-2 md:px-12 xl:px-16 py-20 md:py-24"
+  id="kontakt"
+>
   <div class="mx-auto grid lg:grid-cols-2 max-w-7xl gap-12 lg:gap-20">
     <div class="flex flex-col">
       <h2 class="font-display text-3xl sm:text-4xl xl:text-5xl font-black leading-none tracking-tight text-balance uppercase">
@@ -20,32 +23,32 @@ import {
         ustreza vašemu prostoru.
       </p>
 
-      <dl class="mt-12 lg:mt-auto lg:pt-12 max-w-xl">
-        <div class="border-ink/30 flex gap-8 border-b py-4">
-          <dt class="w-28 shrink-0">TELEFON</dt>
+      <dl class="@container mt-12 max-w-xl lg:mt-auto lg:pt-12 *:flex *:gap-4 *:border-b *:border-ink/30 *:py-4 @max-xs:*:flex-col @max-xs:*:gap-1">
+        <div>
+          <dt class="shrink-0 @xs:w-32">TELEFON</dt>
           <dd class="font-bold">
             <a class="underline underline-offset-4" href={CONTACT_PHONE_LINK}>
               {CONTACT_PHONE}
             </a>
           </dd>
         </div>
-        <div class="border-ink/30 flex gap-8 border-b py-4">
-          <dt class="w-28 shrink-0">E-POŠTA</dt>
+        <div>
+          <dt class="shrink-0 @xs:w-32">E-POŠTA</dt>
           <dd>
             <a class="underline underline-offset-4" href={CONTACT_EMAIL_LINK}>
               {CONTACT_EMAIL}
             </a>
           </dd>
         </div>
-        <div class="border-ink/30 flex gap-8 border-b py-4">
-          <dt class="w-28 shrink-0">NASLOV</dt>
+        <div>
+          <dt class="shrink-0 @xs:w-32">NASLOV</dt>
           <dd>
             <address class="not-italic">{CONTACT_ADDRESS}</address>
           </dd>
         </div>
-        <div class="border-ink/30 flex gap-8 border-b py-4">
-          <dt class="w-28 shrink-0">DOSEGLJIVOST</dt>
-          <dd class="grid flex-1 grid-cols-2 gap-x-5">
+        <div>
+          <dt class="shrink-0 @xs:w-32">DOSEGLJIVOST</dt>
+          <dd class="grid flex-1 grid-cols-2 gap-x-5 @max-sm:gap-x-2">
             <span>Pon. - pet.</span>
             <span>7:00 - 19:00</span>
             <span>Sob.</span>
