@@ -5,10 +5,7 @@ import { Image } from "astro:assets";
 import heroBackground from "@/assets/images/hero-background.webp";
 ---
 
-<section
-  id="hero"
-  class="@container relative wrap-normal overflow-hidden bg-brand"
->
+<section id="hero" class="@container relative overflow-hidden bg-brand">
   <Image
     class="absolute inset-0 size-full object-cover"
     src={heroBackground}
@@ -20,29 +17,29 @@ import heroBackground from "@/assets/images/hero-background.webp";
   />
   <div class="absolute inset-0 bg-linear-to-b from-black/20 to-black/60"></div>
 
-  <div class="relative flex min-h-120 md:min-h-136 xl:min-h-144 flex-col justify-between gap-4 px-5 md:px-12 xl:px-16 pt-20 pb-6">
-    <h1 class="mx-auto w-full max-w-7xl text-[min(6rem,30vw)] sm:text-9xl font-bold leading-none tracking-tighter text-cream drop-shadow-hard">
+  <div class="relative flex min-h-120 md:min-h-136 xl:min-h-144 flex-col justify-between gap-4 px-5 @max-3xs:px-2 md:px-12 xl:px-16 pt-20 pb-6">
+    <h1 class="mx-auto w-full max-w-7xl text-5xl @3xs:text-7xl @xs:text-8xl sm:@xl:text-9xl font-bold leading-none tracking-tighter text-cream drop-shadow-hard">
       <span class="sr-only">Senčila </span>Cuder
     </h1>
 
     <div class="mx-auto grid w-full max-w-7xl grid-cols-3 sm:grid-cols-2 lg:grid-cols-4 items-end gap-3">
       <div class="col-span-3 sm:col-span-2 -rotate-1">
-        <p class="mb-3 w-max max-w-full bg-cream px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-balance text-ink drop-shadow-hard">
+        <p class="mb-3 w-fit bg-cream px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-balance text-ink drop-shadow-hard">
           SERVIS, IZDELAVA IN MONTAŽA SENČIL.
         </p>
-        <p class="ml-3 w-max max-w-full bg-charcoal px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-white drop-shadow-hard">
+        <p class="ml-3 w-fit bg-charcoal px-4 py-3 lg:text-xl xl:text-2xl font-black leading-none text-white drop-shadow-hard">
           KOMARNIKI. ŽALUZIJE. ROLOJI.
         </p>
       </div>
 
       <div class="flex @max-sm:col-span-full @sm:h-27 items-center bg-cream p-3 lg:p-4 drop-shadow-hard">
-        <strong class="@sm:w-min text-sm sm:text-lg leading-none text-ink">
+        <strong class="@sm:w-min wrap-normal text-sm sm:text-lg leading-none text-ink">
           UDOBJE. ZASEBNOST. ZAŠČITA.
         </strong>
       </div>
 
       <a
-        class="relative col-span-2 @max-sm:col-span-full sm:col-span-1 flex min-h-27 @max-sm:min-h-20 items-center justify-between gap-2 bg-orange p-4 text-[min(1.25rem,7vw)] xl:text-2xl font-black leading-none text-white drop-shadow-hard"
+        class="relative col-span-2 @max-sm:col-span-full sm:col-span-1 flex min-h-27 @max-sm:min-h-20 items-center justify-between gap-2 bg-orange p-4 text-xl @max-xs:flex-wrap @max-3xs:text-sm xl:text-2xl font-black leading-none text-white drop-shadow-hard"
         href="#povprasevanje"
       >
         POŠLJITE POVPRAŠEVANJE
